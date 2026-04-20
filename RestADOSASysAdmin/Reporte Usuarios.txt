@@ -1,0 +1,1684 @@
+
+         ? Usuario  Nombre   e-mail   Departamento Rol      Fecha de Alta Password
+Clase de Cliente
+--------------------------------------------------------------------------------------------------
+         0 vint     VENTAS I ventaenl 900
+
+        29 CDD      CARLOS D cdomingu 404
+
+        39 despacho Despacho zcorreo@ GER
+
+        47 emb      Embarque zcorreo@ GER
+
+        58 FRANC    FRANCISC flucio@a GER
+
+        66 InvAnual Inventar zcorreo@ GER
+
+        67 invfisic Inventar zcorreo@ GER
+
+       100 LEV-T    LUIS ESQ zcorreo@ GER
+
+       155 sis      Enrique  esaldiva GER
+
+       236 RF       RADIOFRE zcorreo@ GER
+
+       243 mesa     MESA CON zcorreo@ GER
+
+       269 ARGG     ARMANDO  agarza@a 206
+
+       271 FLM      FRANCISC zcorreo@ 206
+
+       296 embarque Embarque acruzh@a GER
+
+       298 EMB1     embarque zcorreo@ GER
+
+       360 MESA1    CONTROL  zcorreo@ GER
+
+       361 FINSUR   FIN DE S zcorreo@ GER
+
+       362 FINSUR1  FIN DE S zcorreo@ GER
+
+       363 EMP09    EMPAQUE  zcorreo@ GER
+
+       364 EMP16    EMPAQUE  zcorreo@ GER
+
+       366 EMP13    EMPAQUE  zcorreo@ GER
+
+       367 EMP17    EMPAQUE  zcorreo@ GER
+
+       368 EMP12    EMPAQUE  zcorreo@ GER
+
+       369 ETIQ     ETIQUETA zcorreo@ GER
+
+       398 VITRINA1 VITRINA1 zcorreo@ GER
+
+       399 VITRINA2 VITRINA2 zcorreo@ GER
+
+       457 consulta CONSULTA zcorreo@ GER
+
+       488 SGC      SAUL GAR zcorreo@ 201
+
+       545 RPLRF    RAYMUNDO zcorreo@ GER
+
+       663 RPL      RAYMUNDO rpachuca 417
+
+       671 JGRN     JOSE GIL grodrigu
+
+       702 AARON    Aaron Lo zcorreo@ GER
+
+       798 LMBG     LUIS MAN zcorreo@
+
+       824 JMLF     JOSE MAN mlopez@a
+
+       933 REC01    RECIBO 0 zcorreo@
+
+       934 REC02    RECIBO 0 zcorreo@
+
+       935 REC03    RECIBOS  zcorreo@
+
+       936 REC04    RECIBOS  zcorreo@
+
+     1,035 JCLG     JULIO CE jlopez@a GER
+
+     1,094 EMB2     EMBARQUE zcorreo@
+
+     1,138 AFGA     ABRAHAM  vtasalt1
+
+     1,202 12cre    CREDITO  zcorreo@
+
+     1,209 EXPO     EXPO     zcorreo@
+
+     1,210 12rec    Recibos  chrec@ad
+
+     1,254 DMM      DANIEL M zcorreo@ 206
+
+     1,259 VIVE     VICTOR E vvillanu GER
+
+     1,263 12ETIQ   Etiqueta zcorreo@
+
+     1,264 12REC2   Recibos  chrec2@a
+
+     1,291 CORREO   CORREOS  zcorreo@
+
+     1,343 RESURTE  RESURTID zcorreo@
+
+     1,349 12INV    RESPONSA zcorreo@
+
+     1,404 RF03A02  RF 03A P zcorreo@
+
+     1,405 RF03A03  RF 03A P zcorreo@
+
+     1,406 RF03A01  RF 03A R zcorreo@
+
+     1,423 AGM      ARON GUE zcorreo@
+
+     1,427 bodega3  BODEGA 3 zcorreo@
+
+     1,434 TRF15    USUARIO  zcorreo@
+
+     1,435 TRF16    USUARIO  zcorreo@
+
+     1,436 TRF17    USUARIO  zcorreo@
+
+     1,437 TRF18    USUARIO  zcorreo@
+
+     1,438 TRF19    USUARIO  zcorreo@
+
+     1,439 TRF20    USUARIO  zcorreo@
+
+     1,441 TRF22    USUARIO  zcorreo@
+
+     1,452 02D      DEVOLUCI zcorreo@
+
+     1,491 GILF     GILBERTO zcorreo@
+
+     1,493 VSOV     VICTOR S zcorreo@ 409
+
+     1,502 JCCC     JOSE CRU ccarreon
+
+     1,556 TRF1     USUARIO  zcorreo@
+
+     1,557 TRF2     USUARIO  zcorreo@
+
+     1,558 TRF3     USUARIO  zcorreo@
+
+     1,559 TRF4     USUARIO  zcorreo@
+
+     1,561 TRF5     USUARIO  zcorreo@
+
+     1,562 TRF6     USUARIO  zcorreo@
+
+     1,563 TRF7     USUARIO  zcorreo@
+
+     1,564 TRF8     USUARIO  zcorreo@
+
+     1,565 TRF9     USUARIO  zcorreo@
+
+     1,566 TRF10    USUARIO  zcorreo@
+
+     1,567 TRF12    USUARIO  zcorreo@
+
+     1,568 TRF13    USUARIO  zcorreo@
+
+     1,594 MEEV     MONICA E meguia@a 204
+
+     1,635 MMG      MARIANO  zcorreo@
+
+     1,695 FMQ      FERMIN M zcorreo@
+
+     1,776 12FAC    FACTURAC chfact@a
+
+     1,779 LALA     LUIS ANT zcorreo@
+
+     1,834 esc      Ernesto  esanchez
+
+     1,847 CHTRF1   USUARIO  zcorreo@
+
+     1,855 HOJ01    HOJEADOR zcorreo@
+
+     1,874 JGR      JAIME GA jgarcia@ 402
+
+     1,875 TRF14    USUARIO  zcorreo@
+
+     1,876 TRF23    USUARIO  zcorreo@
+
+     1,880 TRF24    USUARIO  zcorreo@
+
+     1,881 TRF25    USUARIO  zcorreo@
+
+     1,882 TRF26    USUARIO  zcorreo@
+
+     1,895 RFANUAL1 RFANUAL  zcorreo@
+
+     1,899 MINM     MARIA IS zcorreo@
+
+     1,900 HOJ02    HOJEADOR zcorreo@
+
+     1,904 TRF11    USUARIO  zcorreo@
+
+     1,905 JRTL     JUAN RAM jtorres@ 404
+
+     1,910 12atn    ATENCION zcorreo@
+
+     1,925 JEMP     JUDITH E zcorreo@
+
+     1,931 OAO      OMAR ABU zcorreo@
+
+     1,983 GEE      GRACIELA elopez@a 501
+
+     1,996 GLT      GERARDO  glopez@a
+
+     2,003 FIM      FELIPE I fibarra@ 503
+
+     2,011 LAGS     LAURO AL lgonzale
+
+     2,012 PJRZ     CP. PERL prodrigu
+
+     2,018 AVGO     ALMA VER vgarcia@
+
+     2,024 OGG      ING. OSV ogomez@a 100
+
+     2,025 JGGG     JORGE G. jgomez@a 101
+
+     2,026 SGE      SERGIO G sgomez@a 100
+
+     2,027 JGE      ING. JAV jge@ados
+
+     2,039 JMNC     JUAN MAN jnevarez
+
+     2,040 LSGH     LINDA SU sgalindo
+
+     2,050 ASAV     ALAN SAN zcorreo@
+
+     2,051 BFM      BENITO F zcorreo@
+
+     2,054 HJSR     HUMBERTO zcorreo@
+
+     2,055 JCTL     JUAN CAR zcorreo@
+
+     2,059 LARI     LUIS CAR zcorreo@
+
+     2,068 OGDG     OSVALDO  ogomezde
+
+     2,071 12EMB    Embarque zcorreo@
+
+     2,124 AGE      ALVARO G agomez@a 100
+
+     2,140 JCD      JOSE CHA zcorreo@
+
+     2,148 VMMD     VICTOR M zcorreo@ 201
+
+     2,175 AMIT     ARMANDO  zcorreo@
+
+     2,176 BOG      BERNARDI zcorreo@
+
+     2,179 EAVG     EDGAR AL zcorreo@
+
+     2,185 JRRG     JOSE RIC zcorreo@
+
+     2,186 JSM      JAVIER S zcorreo@ 402
+
+     2,187 JVFP     JOSE VIR zcorreo@
+
+     2,188 LEHT     LUIS EDU zcorreo@
+
+     2,196 FCL      FERNANDO zcorreo@
+
+     2,197 RRGA     ROGELIO  zcorreo@
+
+     2,198 ALCP     ANA LILI acruz@ad
+
+     2,223 CAPACITA USUARIO  zcorreo@
+
+     2,229 GVV      GUSTAVO  zcorreo@
+
+     2,233 NMRA     NIDIA MA creditos 204
+
+     2,285 MIHJ     MARTHA I zcorreo@
+
+     2,290 RCT      RAYMUNDO zcorreo@
+
+     2,291 RPR      RICARDO  zcorreo@
+
+     2,292 RRA      ROGELIO  zcorreo@
+
+     2,295 REC05    RECIBO 0 zcorreo@
+
+     2,296 COMODIN  COMODIN  zcorreo@ GER
+
+     2,312 DGAG     DAVID GE daguirre
+
+     2,338 ACH      ALFONSO  zcorreo@
+
+     2,339 CACR     CLAUDIA  zcorreo@
+
+     2,340 MML      MARISA M credloc3
+
+     2,349 JAPL     JOSE ANT zcorreo@
+
+     2,351 AOVM     ANGEL OM zcorreo@
+
+     2,355 intrasp  Traspaso zcorreo@
+
+     2,359 CHTRF2   USUARIO  zcorreo@
+
+     2,367 RCVR     ROBERTO  rvelazqu
+
+     2,380 JMGF     JUANA MA zcorreo@
+
+     2,387 CNC      CATARINO zcorreo@
+
+     2,390 JCV      JOEL COL jcolunga
+
+     2,402 TFMR     THELMA F tmancill
+
+     2,413 EFA      ERNESTO  zcorreo@
+
+     2,417 MAGT     MARIANA  zcorreo@
+
+     2,425 rcrecibo Recibo T zcorreo@
+
+     2,426 RCTRF1   USUARIO  zcorreo@
+
+     2,428 RCTRF2   USUARIO  zcorreo@
+
+     2,429 RCTRF3   USUARIO  zcorreo@
+
+     2,433 MERB     MARIA EU zcorreo@
+
+     2,439 PLTRF1   USUARIO  zcorreo@
+
+     2,448 RAAP     ROBERTO  zcorreo@
+
+     2,450 FMM      FELICIDA zcorreo@
+
+     2,469 JGGL     JESUS GU zcorreo@
+
+     2,480 JSIM     JUANITA  zcorreo@
+
+     2,485 rcdesp   DESPACHO zcorreo@
+
+     2,498 CMTC     CESAR MA zcorreo@
+
+     2,505 MGIM     MA GUADA zcorreo@
+
+     2,513 WYVA     WENDYS Y zcorreo@
+
+     2,518 AJP      ALEJANDR zcorreo@
+
+     2,531 RFANUAL7 RF ANUAL zcorreo@
+
+     2,544 RFAC     RICARDO  zcorreo@
+
+     2,560 RTC      RAYMUNDO zcorreo@
+
+     2,588 BARO     BRENDA A zcorreo@
+
+     2,625 MARB     MAYRA AL zcorreo@
+
+     2,644 CEFB     CINTHIA  zcorreo@
+
+     2,653 RLN      REBECA L zcorreo@
+
+     2,665 sis1     ASISTENT rcervant
+
+     2,666 NJCC     NORMA JA zcorreo@
+
+     2,709 CBRR     CYNTHIA  zcorreo@
+
+     2,713 ELF      ELIZABET zcorreo@
+
+     2,734 sis7     Sistemas zcorreo@
+
+     2,751 IGFJ     ISABEL G zcorreo@
+
+     2,766 12S1     SURTIDOR zcorreo@
+
+     2,767 12S2     SURTIDOR zcorreo@
+
+     2,768 12S3     SURTIDOR zcorreo@
+
+     2,774 ISG      ISMAEL S zcorreo@
+
+     2,775 NSPP     NOEL SAU zcorreo@
+
+     2,825 alex     Alejandr aayala@a
+
+     2,851 EGSH     EDGAR GE zcorreo@
+
+     2,852 JPGG     JESUS PA zcorreo@
+
+     2,859 curecibo Recibo T zcorreo@
+
+     2,864 JCM      JAVIER C zcorreo@
+
+     2,867 jord     JORGE OR zcorreo@
+
+     2,870 KAR      KASSANDR zcorreo@
+
+     2,885 CUTRF2   USUARIO  zcorreo@
+
+     2,886 CUTRF1   USUARIO  zcorreo@
+
+     2,891 HYRL     HEIDI YO zcorreo@
+
+     2,896 LALT     LUZ ADRI zcorreo@
+
+     2,897 YANG     YASMIN A zcorreo@
+
+     2,906 MCCR     MARIA DE zcorreo@
+
+     2,912 JALC     JAIR ALE zcorreo@
+
+     2,930 rfanual8 RF ANUAL zcorreo@
+
+     2,931 JHMA     JUAN HER zcorreo@
+
+     2,934 LEMT     LILIANA  zcorreo@
+
+     2,937 CEVG     CLAUDIA  zcorreo@
+
+     2,938 MHCG     MARIO HU mcastill
+
+     2,943 DIL      DARIO IL zcorreo@
+
+     2,947 AGL      ALEJANDR algomezl
+
+     2,949 GRV      GERARDO  zcorreo@
+
+     2,950 YSNG     YUVIA SU ynavarre
+
+     2,965 DAAM     DELFINA  zcorreo@
+
+     2,969 MACC     MARIA AN zcorreo@
+
+     2,986 RRG      RODRIGO  zcorreo@
+
+     3,013 EYES     ERIKA YA fhernand
+
+     3,042 MGRB     MARIA GU zcorreo@
+
+     3,052 SAVG     SAUL VIL zcorreo@
+
+     3,054 AACR     AARON AB zcorreo@
+
+     3,098 NNZM     NALLELY  zcorreo@
+
+     3,105 MACL     MARTHA A zcorreo@
+
+     3,133 VSCC     VERONICA zcorreo@
+
+     3,145 JMMP     MANUEL M mmendoza 301
+
+     3,146 LAVG     LUIS ART avillarr 301
+
+     3,147 NIVR     NORMA IR nvaldez@ 301
+
+     3,149 MAMG     MARIO AL mmartine
+
+     3,162 SADESP   DESPACHO sadesp@a
+
+     3,167 AJMS     ANTONIO  zcorreo@
+
+     3,174 CRP      CRISTINA zcorreo@
+
+     3,183 sacortes CORTES S grodrigu
+
+     3,185 sarec    RECIBOS  grodrigu
+
+     3,186 saresurt RESURTE  grodrigu
+
+     3,187 OELP     OMAR EDU grodrigu
+
+     3,188 jfse     JOSE FER grodrigu
+
+     3,189 SAEMB    EMBARQUE grodrigu
+
+     3,193 GDGE     GLORIA D zcorreo@
+
+     3,194 HYSH     HZEL GUA zcorreo@
+
+     3,195 ICMG     ISABEL C zcorreo@
+
+     3,196 NKMG     NANCY KA zcorreo@
+
+     3,197 PJF      PATRICIA zcorreo@
+
+     3,198 RKBG     ROSA KAR zcorreo@
+
+     3,199 SNMR     SONIA NO zcorreo@
+
+     3,204 LECM     LUIS ENR grodrigu GER
+
+     3,208 SERR     SANDRA E zcorreo@
+
+     3,215 APRC     ANA PATR zcorreo@
+
+     3,216 GAMM     GUSTAVO  gmontes@
+
+     3,223 PSLA     PALOMA S zcorreo@
+
+     3,233 MLCV     MARIA DE zcorreo@
+
+     3,248 MMHG     MARIA MA zcorreo@
+
+     3,260 ELE      ESTEFANI zcorreo@
+
+     3,281 FUGRF1   USUARIO  zcorreo@
+
+     3,282 FUGRF2   USUARIO  zcorreo@
+
+     3,285 SACR     SANJUANI zcorreo@
+
+     3,293 KSH      KAREN SA zcorreo@
+
+     3,295 BJCE     BRENDA J zcorreo@
+
+     3,296 9REC     Recibos  fhernand
+
+     3,297 9TRF     TRF DIEG zcorreo@
+
+     3,301 NLMC     NORMA LI zcorreo@
+
+     3,303 IGR      ISIS GON zcorreo@
+
+     3,304 fint     FACTURAC flucio@a
+
+     3,305 BMRD     BLANCA M zcorreo@
+
+     3,306 CLMC     CARLA LL zcorreo@
+
+     3,309 RMML     ROSA MAR zcorreo@
+
+     3,321 MGGB     MARIA GU zcorreo@
+
+     3,322 RRE      ROSARIO  zcorreo@
+
+     3,326 RACG     RUTH ALI zcorreo@
+
+     3,332 CGRE     CINTHYA  zcorreo@
+
+     3,336 VYES     VERONICA zcorreo@
+
+     3,338 GCLM     GLORIA C zcorreo@
+
+     3,344 LERE     LINDA EV gcortez@
+
+     3,353 JIGD     JOSE ISA zcorreo@
+
+     3,355 DMVA     DANIELA  zcorreo@
+
+     3,361 MERG     MAIRA ES zcorreo@
+
+     3,362 JMCZ     JUAN MAR zcorreo@
+
+     3,364 SSCB     SAMANTA  zcorreo@
+
+     3,370 MELR     MARIANA  zcorreo@
+
+     3,372 CAAD     CLARA AL zcorreo@
+
+     3,373 DJGL     DARSIS J dgarza@a
+
+     3,374 JAGR     JOSE ANT jgonzale 504
+
+     3,380 AKCL     ANA KARE zcorreo@
+
+     3,381 GBCC     CLORIA B zcorreo@
+
+     3,382 JDGL     JUAN DAN zcorreo@
+
+     3,383 IARN     IVAN ALE zcorreo@
+
+     3,384 9etiq    ETIQUETA ddrecibo
+
+     3,385 NYMN     NAYHELI  zcorreo@
+
+     3,386 SJCB     SANDRA J zcorreo@
+
+     3,388 PNSA     PAOLA NO zcorreo@
+
+     3,396 DDTRF1   USUARIO  zcorreo@
+
+     3,402 AMPM     ARTURO M zcorreo@
+
+     3,411 JMSG     JESSICA  gcortez@
+
+     3,413 MLSH     MARIA LU gcortez@
+
+     3,417 IOV      ISRAEL O zcorreo@
+
+     3,418 JFRP     JUAN FRA gcortez@
+
+     3,422 RMGR     REYNA MA zcorreo@
+
+     3,424 DKCM     DIANA KA zcorreo@
+
+     3,425 SEMM     SAMANTHA zcorreo@
+
+     3,426 AMC      ALICIA M zcorreo@
+
+     3,428 JJTS     JUDITH J zcorreo@
+
+     3,431 GRS      GABRIEL  rpachuca
+
+     3,433 CCRR     CLAUDIA  jamartin
+
+     3,442 BDMG     BRANDON  zcorreo@
+
+     3,443 TDHC     THANIA D zcorreo@
+
+     3,445 JSMS     JESSICA  zcorreo@
+
+     3,448 RMGO     RUBI MAR zcorreo@
+
+     3,449 AMEE     ASHLEY M zcorreo@
+
+     3,451 FFMR     FIDEL FA zcorreo@
+
+     3,452 MGVG     MIRANDA  zcorreo@
+
+     3,453 rfanual1 RFANUAL  zcorreo@
+
+     3,454 rfanual9 RFANUAL9 zcorreo@
+
+     3,457 SAEV     SERGIO A zcorreo@
+
+     3,462 YRRF     YESSICA  zcorreo@
+
+     3,473 EGMQ     ELIZABET emontelo
+
+     3,474 BPLG     BERTHA P zcorreo@
+
+     3,475 NMBC     NOEMY MA zcorreo@
+
+     3,476 JACB     JORGE AL jcarranz
+
+     3,478 RGVM     RAY GUAD zcorreo@
+
+     3,480 MPBC     MARIA DE zcorreo@
+
+     3,481 JOZS     JUNIOR O zcorreo@
+
+     3,482 WRR      WILLIEBA soporte@ 507
+
+     3,483 BAHS     BENITO A zcorreo@
+
+     3,485 OEBP     OFELIA E zcorreo@
+
+     3,486 TRF30    RF 30 AL zcorreo@
+
+     3,487 TRF31    RF 31 AL zcorreo@
+
+     3,490 NGCM     NANCY GA zcorreo@
+
+     3,492 GMHR     GLORIA M zcorreo@
+
+     3,495 JLAH     JOSE LUI zcorreo@
+
+     3,504 synertix Auditori lguajard
+
+     3,506 MCRZ     MA DEL C zcorreo@
+
+     3,509 PICK01   SURTIDO  cdomingu
+
+     3,510 PICK02   SURTIDO  cdomingu
+
+     3,511 PICK03   SURTIDO  cdomingu
+
+     3,512 PICK04   SURTIDO  cdomingu
+
+     3,513 PICK05   SURTIDO  cdomingu
+
+     3,514 PICK06   SURTIDO  cdomingu
+
+     3,515 PICK07   SURTIDO  cdomingu
+
+     3,516 PICK08   SURTIDO  cdomingu
+
+     3,517 PICK09   SURTIDO  cdomingu
+
+     3,518 PICK10   SURTIDO  cdomingu
+
+     3,519 ANNL     ALEJANDR zcorreo@
+
+     3,520 DGOS     DENISSE  dortiz@a
+
+     3,521 SYLM     SANDRA Y zcorreo@
+
+     3,522 YMM      YAZMIN M elopez@a
+
+     3,526 LGH      HUMBERTO zcorreo@
+
+     3,530 ATN3     ATENCION imata@ad
+
+     3,531 GDA      GREGORIO cdomingu
+
+     3,532 AUXREC   Auxiliar rpachuca
+
+     3,534 ACVC     ABRIL CE zcorreo@
+
+     3,538 MRGS     MARIA DE zcorreo@
+
+     3,544 HTR      HUMBERTO hterraza
+
+     3,545 KSCR     KELMIRNT scruz@ad
+
+     3,547 EAGS     EVELYN A zcorreo@
+
+     3,553 EAC      EDGAR AL gcortez@
+
+     3,555 YERT     YAZMIN E zcorreo@
+
+     3,556 HJSV     HEIDI JO gcortez@
+
+     3,559 LAML     LUIS ALO lmarrufo
+
+     3,560 JYRR     JENNIFER gcortez@
+
+     3,571 CNAG     CARMEN N zcorreo@
+
+     3,572 MCRE     MARIANA  zcorreo@
+
+     3,573 JIRS     JOHANA I zcorreo@
+
+     3,575 JMGS     JESUS MA zcorreo@
+
+     3,577 MIOI     MARIA IS gcortez@
+
+     3,578 CRH      CRISTOBA zcorreo@
+
+     3,579 KMFN     KARLA MA zcorreo@
+
+     3,581 FASR     FLOR AZA zcorreo@
+
+     3,582 JAHR     JOSE ANT zcorreo@
+
+     3,583 MEHR     MARIA EL zcorreo@
+
+     3,584 CGMR     CECILIA  zcorreo@
+
+     3,587 GJPP     GABRIEL  zcorreo@
+
+     3,588 JASG     JOSE ALF zcorreo@
+
+     3,593 EYGC     EDNA YAZ zcorreo@
+
+     3,596 LIGA     LEONARDO gcortez@
+
+     3,597 EYSV     EVELIN Y zcorreo@
+
+     3,598 PCAR     PERLA CE zcorreo@
+
+     3,599 MARF     MARIA AU zcorreo@
+
+     3,601 JIFS     JAIR ISR zcorreo@
+
+     3,604 BJLG     BRYAN JU scruz@ad
+
+     3,608 VJMR     VIVIANA  credloc2
+
+     3,609 RORR     ROMELIA  zcorreo@
+
+     3,612 MMLG     MALENI M zcorreo@
+
+     3,615 SVRC     SILVIA V zcorreo@
+
+     3,616 MLL      MARISA L zcorreo@
+
+     3,618 YARA     YOLETZY  zcorreo@
+
+     3,626 LRCS     LUIS ROM zcorreo@
+
+     3,627 RGRC     RODOLFO  zcorreo@
+
+     3,629 JNTV     JOSE NIC zcorreo@
+
+     3,631 MJZD     MIRIAM J zcorreo@
+
+     3,634 VMRA     VALERIA  vrendon@
+
+     3,635 MGHR     MARIA GU zcorreo@
+
+     3,638 MAS      MARTIN A zcorreo@
+
+     3,648 EAPG     EDGAR AL epauli@a
+
+     3,649 CGR      CRISTINA zcorreo@
+
+     3,650 MAML     MARIELA  zcorreo@
+
+     3,659 cortes3  Cortes3  zcorreo@
+
+     3,664 MILH     MARCOS I zcorreo@
+
+     3,667 LAFR     LIZETH A zcorreo@
+
+     3,668 ONT      OSCAR NA zcorreo@
+
+     3,669 DESR     DAMARIS  dsolis@a
+
+     3,670 MMDG     MALENI M zcorreo@
+
+     3,672 MMSH     MINERVA  msantos@
+
+     3,674 MCRM     MARIA CO zcorreo@
+
+     3,677 JVG      JUANA VE zcorreo@
+
+     3,679 KJCT     KENYA JA zcorreo@
+
+     3,681 YNHR     YAZMIN N zcorreo@
+
+     3,683 LMVA     LUISA MA zcorreo@
+
+     3,685 MNF      MARTHA N zcorreo@
+
+     3,694 JMNR     JUAN MAN zcorreo@
+
+     3,696 SNCP     SAHARAI  zcorreo@
+
+     3,699 RGRV     RITA GPE imata@ad
+
+     3,704 EAMG     ESTEFANI jamartin
+
+     3,705 SLGS     SANJUANA jamartin
+
+     3,706 DBMR     DAHYNA B jamartin
+
+     3,707 AVRO     ADRIANA  drivera@
+
+     3,708 SGRM     SILVIA G drivera@
+
+     3,714 CSG      CESAR SE csegovia
+
+     3,716 sis6     NELLY PU npuente@
+
+     3,717 EOM      EDUARDO  eolivare
+
+     3,723 EAGO     ERICKA A zcorreo@
+
+     3,724 JAMO     JORGE AR zcorreo@
+
+     3,727 MGGC     MARIA GU gcortez@
+
+     3,732 LVLE     LUZ VALE zcorreo@
+
+     3,734 LCDF     LAURA CA gcortez@
+
+     3,735 JUCG     JUAN CAR gcortez@
+
+     3,741 MGZ      MARGARIT zcorreo@
+
+     3,743 EXBR     ELI XENI zcorreo@
+
+     3,744 MGEO     MAGDA GP ZCORREO@
+
+     3,745 SLMB     SANDRA L ZCORREO@
+
+     3,746 KAAV     KAREN AB ZCORREO@
+
+     3,747 CICR     CINTIA N ZCORREO@
+
+     3,749 MGGA     MONSERRA ZCORREO@
+
+     3,751 YRBI     YESICA R ZCORREO@
+
+     3,753 GCM      GLORIA C saltillo
+
+     3,754 JAAV     JESUS AR imata@ad
+
+     3,755 KRRJ     KEVIN RU gcortez@
+
+     3,758 DTMA     DULIO TA zcorreo@
+
+     3,759 AKJM     ANA KARE ZCORREO@
+
+     3,761 KAST     KARINA A ZCORREO@
+
+     3,767 ACMH     ALICIA D ZCORREO@
+
+     3,769 LICH     LAURA ID ZCORREO@
+
+     3,775 DATS     DAVID AL ventaenl
+
+     3,779 RCG      RICARDO  rcarreon
+
+     3,781 GMML     GABRIELA gcortez@
+
+     3,782 AGEM     ARMANDIN zcorreo@
+
+     3,789 NNMR     NORMA NE zcorreo@
+
+     3,790 AMTM     ANA MARI zcorreo@
+
+     3,791 EJOR     ERICKA J ZCORREO@
+
+     3,792 DAGM     DANIEL A ZCORREO@
+
+     3,793 YBCT     YAJAIRA  zcorreo@
+
+     3,795 JCAR     JOSEFINA zcorreo@
+
+     3,798 AICE     ALAN ISA gcortez@
+
+     3,801 JJGL     JOSE JUA jgarcia@
+
+     3,803 YIVH     YERIBEY  zcorreo@
+
+     3,804 SVM      SAMUEL V zcorreo@
+
+     3,805 TRF29    RF 29 TI zcorreo@
+
+     3,806 DLGR     DIANA LA dgarcia@
+
+     3,807 GVC      GUADALUP gvillega 204
+
+     3,810 CGHM     CINTHYA  chernand
+
+     3,817 MNTM     MARTHA N mtorres@
+
+     3,820 LPSS     LIZETH P zcorreo@
+
+     3,825 FJBR     FERNANDA ZCORREO@
+
+     3,826 MEGL     MARTHA E zcorreo@
+
+     3,828 MAGR     MARIO AL zcorreo@
+
+     3,829 JGGT     JESUS GE fhernand
+
+     3,836 MLNG     ma de la fhernand
+
+     3,839 NJHR     NUBIA JA fhernand
+
+     3,842 JCPR     JUAN CAR ZCORREO@
+
+     3,852 NYGH     NANCY YA zcorreo@
+
+     3,853 AYRH     ALONDRA  ZCORREO@
+
+     3,857 SGMG     SILVIA G smarquez
+
+     3,859 AYGO     ANDREA Y ZCORREO@
+
+     3,860 FJPA     FERNANDO zcorreo@
+
+     3,862 ADGH     ADAMARY  zcorreo@
+
+     3,864 EAVR     ENRIQUE  zcorreo@
+
+     3,866 JNG      JESUS AB ZCORREO@
+
+     3,867 CCMF     CHRISTIA ZCORREO@
+
+     3,868 ABF      ALEJANDR zcorreo@
+
+     3,875 AAIS     ALISSON  ZCORREO@
+
+     3,876 CARECIBO RECIBO T gcastane
+
+     3,880 CATRF1   USUARIO  gcastane
+
+     3,891 AGG      AMANDA G ventas10 203
+
+     3,892 IVSR     IMELDA V ventas11
+
+     3,893 FLC      FRANCISC ventas02
+
+     3,897 YERC     YADIRA E ventas05
+
+     3,898 YGF      YOLANDA  ygonzale
+
+     3,900 JRCR     J RAMIRO rchaires
+
+     3,904 KEQR     KIKEY EL ventas01 202
+
+     3,905 LJGR     LOURDES  ventas06 203
+
+     3,906 AEGR     ANGEL ED cdomingu
+
+     3,907 AEOM     ANGEL ED cdomingu
+
+     3,908 AJCH     ALAN DE  cdomingu
+
+     3,909 CMLR     CRISTOPH cdomingu
+
+     3,910 DASN     DIEGO AB cdomingu
+
+     3,911 EJMG     EDWIN DE cdomingu
+
+     3,912 EMR      EMMANUEL cdomingu
+
+     3,913 EVR      EDMUNDO  cdomingu
+
+     3,916 JDRC     JOSE DAV cdomingu
+
+     3,918 JMEA     JONATHAN cdomingu
+
+     3,919 JPEL     JUAN PAB cdomingu
+
+     3,920 JRG      JUAN RAM cdomingu
+
+     3,921 OISP     OSCAR IV cdomingu
+
+     3,922 RTH      RAUL TEL cdomingu
+
+     3,923 CATRF2   USUARIO  gcastane
+
+     3,924 JCP      JANETH C zcorreo@
+
+     3,925 ALRC     JORGE AL gcastane
+
+     3,926 10ETIQ   ETIQUETA gcastane
+
+     3,935 JMRR     JOSE MAN jsandova
+
+     3,937 JRBH     JAIME RA gcastane
+
+     3,938 LEMA     LEYDA ES gcastane
+
+     3,941 SLE      SILVIA L gcastane
+
+     3,943 10AT     ATN. CTE gcastane
+
+     3,946 KRFC     KAREN RU zcorreo@
+
+     3,947 JAGA     JAVIER A zcorreo@
+
+     3,951 CU8      Servicio jamartin
+
+     3,955 LSAJ     LESSLY S zcorreo@
+
+     3,956 LARF     LENIZ AN zcorreo@
+
+     3,959 JCGC     JAYKIN C gcortez@
+
+     3,962 RFANUAL1 RFANUAL
+
+     3,975 JGGC     JESUS GU cdomingu
+
+     3,976 NORY     NESTOR O cdomingu
+
+     3,977 saetiq   ETIQUETA jlopez@a
+
+     3,978 RESURTE1 RESURTID zcorreo@
+
+     3,980 MIAS     MICHELLE manchond
+
+     3,984 NEVG     NANCY ES zcorreo@
+
+     3,986 ELGR     ELSA LIZ zcorreo@
+
+     3,987 RGP      RICARDO  credfor@
+
+     3,988 DLPL     DIANA LA zcorreo@
+
+     3,990 fahg     FELIPE A fhernand
+
+     3,994 LPAH     LAURA PA gcastane
+
+     3,998 XAAC     XIMENA A ZCORREO@
+
+     4,004 LARA     LUIS ADR ZCORREO@
+
+     4,005 JLMG     JANETH L ZCORREO@
+
+     4,008 GTS      GUADALUP ZCORREO@
+
+     4,009 ANEXO    ALMACEN  lesquive
+
+     4,010 AJLA     ANTZI JA ventaenl
+
+     4,016 MARV     MAYRA AN zcorreo@
+
+     4,017 HGAC     HENRRY G elopez@a
+
+     4,020 JETR     JESUS EN cdomingu
+
+     4,021 RACE     RODOLFO  cdomingu
+
+     4,022 GAPG     GUADALBE cdomingu
+
+     4,023 MFGG     MARLON F cdomingu
+
+     4,027 BERT     BRIAN ED zcorreo@
+
+     4,028 OAPZ     OSCAR AB auxmat@a
+
+     4,032 MTZA     MARIA TE embarque
+
+     4,033 ELEC8    ELECTRON
+
+     4,035 CAFR     CLAUDIO  ventas09 201
+
+     4,040 AMGS     ANA MARG amgarza@
+
+     4,041 DBSM     DEYANIRA ventas07
+
+     4,042 LIMG     LORENA I lmunoz@a
+
+     4,044 APF      ALICIA P zcorreo@
+
+     4,045 DCC      DANIEL C zcorreo@
+
+     4,054 BECP     BRENDA E plauxt@a
+
+     4,055 JEPH     JESUS EN jporras@
+
+     4,063 CNOM     CARLA NA ZCORREO@
+
+     4,065 ACMA     ANA CRIS
+
+     4,069 JEAC     JOSE ANG ventas05
+
+     4,070 MLSR     MARIA DE zcorreo@
+
+     4,071 AJA      ARACELI  zcorreo@
+
+     4,072 MGHM     MARIA GU credfor1
+
+     4,080 ARMM     ARMANDO  amoreno@
+
+     4,081 CSHL     CRISTINA ZCORREO@
+
+     4,083 NCR      NANCY CA creditos
+
+     4,084 CSA      CLAUDIA  credloc4
+
+     4,085 JEGL     JOSE ENR imata@ad
+
+     4,086 APL      ABEL PER imata@ad
+
+     4,090 EJHR     EDGAR JA GCORTEZ@
+
+     4,092 MEH      MARIA EN zcorreo@
+
+     4,093 JERR     JUAN EST zcorreo@
+
+     4,096 WA03     WHATSAPP
+
+     4,097 WA06     WHATSAPP
+
+     4,098 WA07     WHATSAPP
+
+     4,099 WA08     WHATSAPP
+
+     4,100 WA09     WHATSAPP
+
+     4,101 WA10     WHATSAPP
+
+     4,102 WA11     WHATSAPP
+
+     4,103 WA12     WHATSAPP
+
+     4,106 CEC      CESIA EL zcorreo@
+
+     4,108 PTG      PAMELA T zcorreo@
+
+     4,110 LNAM     LESLY NA ZCORREO@
+
+     4,112 PLLG     PERLITA  zcorreo@
+
+     4,113 LGCM     LUIS GER gcastane
+
+     4,120 JLPS     JAN LUIS zcorreo@
+
+     4,121 ATN7     ATENCION
+
+     4,124 KYCG     KASSANDR imata@ad
+
+     4,126 JDHI     JESSICA  gcortez@
+
+     4,138 LGRA     LUIS GER zcorreo@
+
+     4,139 GNCR     GUSTAVO  gcastane
+
+     4,141 YMSH     YULIANA  ventas12
+
+     4,148 DLAM     DELIA LI zcorreo@
+
+     4,149 HAAB     HEBER AL imata@ad
+
+     4,151 DMG      DOROTEO  dmartine
+
+     4,166 EETS     EDGAR ED etovar@a
+
+     4,169 JGCO     JUAN GER gcortez@
+
+     4,170 JAMR     JESUS AN jmendoza
+
+     4,173 KSSS     KARLA DE zcorreo@
+
+     4,179 ZJRR     ZULEMA J imata@ad
+
+     4,184 TRFDEV   TRF DEVO gcortez@
+
+     4,187 CALS     CLARA AR IMATA@AD
+
+     4,189 EATG     ERICK AL etrejo@a
+
+     4,190 JECM     JOSE EDU ecruz@ad
+
+     4,201 MALC     MIGUEL A cuaxut@a
+
+     4,203 GRGM     GERARDO  ventas03
+
+     4,204 MLLR     MARIA DE mluna@ad
+
+     4,205 OLDS     OSCAR LE odelgado
+
+     4,207 AAFE     ANGEL AL zcorreo@
+
+     4,209 RJFM     ROCIO JA rfierro@
+
+     4,212 EDR      ELIZABET ediaz@ad
+
+     4,215 SON      SULAMITA gcastane
+
+     4,218 fgg      FIDEL GO fhernand
+
+     4,219 LNH      LAURA NU zcorreo@
+
+     4,220 ARSM     JOSHUAR  cdomingu
+
+     4,222 ESG      ENRIQUE  ZCORREO@
+
+     4,226 EST      ESTRELLA estrella
+
+     4,228 MLAS     MARIA DE fhernand
+
+     4,229 LLCM     LINDA LI gcastane
+
+     4,230 DCCC     DIANA CE dcampos@
+
+     4,231 ELB      ELEAZAR  drivera@
+
+     4,234 APAC     ANA PAOL drivera@
+
+     4,235 CRON     PROCESOS
+
+     4,236 MERM     MARIA ES zcorreo@
+
+     4,238 LVRM     LUISA VE zcorreo@
+
+     4,244 RINE     ROSA ISE smarquez
+
+     4,245 SSR      SANDRA S embarque
+
+     4,246 KMCJ     KARLA MA zcorreo@
+
+     4,247 MMV      MAGALY M mmontes@
+
+     4,249 6REC     RECIBOS  zcorreo@
+
+     4,251 MVM      MARIA VE drivera@
+
+     4,259 DPL      DIANA PI ZCORREO@
+
+     4,266 MECN     MARIA EL jamartin
+
+     4,269 MIRG     MARIA IN jamartin
+
+     4,270 PMMJ     PERLA MA gcastane
+
+     4,273 JMAC     JESSICA  jalvarad
+
+     4,274 MACP     MARIANA  auxmat@a
+
+     4,282 JAVF     JUANA AL GCASTANE
+
+     4,284 VJQA     VANESSA  gcastane
+
+     4,285 LFEN     LUISA FE zcorreo@
+
+     4,287 CBB      CAROLINA cbarraga
+
+     4,298 VJCH     VERONICA IMATA@AD
+
+     4,308 DGDM     DAMARIS  drivera@
+
+     4,315 NJDL     NATALI D epauli@a
+
+     4,320 DCLE     DIANA CA auxt@ado
+
+     4,326 MLG      MANUEL A fhernand
+
+     4,327 JORR     JOSE EMM fhernand
+
+     4,331 RGAP     RICARDO  zcorreo@
+
+     4,340 HSQC     HEIDI SA gcastane
+
+     4,342 GGRM     GENESIS  scruz@ad
+
+     4,343 MIQV     MARIA IS mquezada
+
+     4,345 VALG     VICTORIA gcastane
+
+     4,347 JTRG     JONATHAN jrincon@
+
+     4,348 OCA      OLIVIA C scruz@ad
+
+     4,349 DARM     DILLAN A ZCORREO@
+
+     4,351 FYAY     FLAVIA Y jmendoza
+
+     4,353 IMHN     YVETTE M JMENDOZA
+
+     4,354 MRCI     MARTHA R auxt@ado
+
+     4,355 AAP      ALEJANDR hterraza
+
+     4,357 REM      ROGELIO  jchacon@
+
+     4,358 KALU     KARINA A ZCORREO@
+
+     4,362 MNLQ     MARIA NI gcastane
+
+     4,364 YMAJ     YESENIA  gcastane
+
+     4,366 MSR      MAXIMILI ceprod@a
+
+     4,368 JJNL     JESUS JO cdomingu
+
+     4,370 MMMR     MARIA MA zcorreo@
+
+     4,371 IAE      ISABEL A ventas13
+
+     4,377 JCHF     JULIO CE zcorreo@
+
+     4,380 JASM     JUAN ANT JCHACON@
+
+     4,383 JMGC     JUAN MAR jgarza@a
+
+     4,384 ELAS     ELADIO A vtaesp1@
+
+     4,386 XCMG     XOCHITL  zcorreo@
+
+     4,387 MCSR     MARIO CE importac
+
+     4,388 RFANUAL6 RFANUAL  zcorreo@
+
+     4,389 MCHG     MARIA CR epauli@a
+
+     4,390 IGA      IRENE GA epauli@a
+
+     4,391 PEMV     PAULINA  smartine
+
+     4,392 EPS      ELIDA PO SMARTINE
+
+     4,395 ACT      ALEJANDR gcastane
+
+     4,398 NMR      NESTOR M mguerrer
+
+     4,400 JOPG     JESUS OS mguerrer
+
+     4,405 EAGR     EDSON AL zcorreo@
+
+     4,409 MHRB     MARIA HE aayala@a
+
+     4,410 JAVT     JAIME AL jvazquez
+
+     4,413 AECS     ALBA EDI acruz@ad
+
+     4,416 CMCO     CRUZ MAR vtaesp@a
+
+     4,419 JLS      JUDITH L zcorreo@
+
+     4,425 TRF32    RF 32 AL zcorreo@
+
+     4,426 TRF33    RF 33 AL zcorreo@
+
+     4,427 TRF34    RF 34 AL zcorreo@
+
+     4,428 TRF35    RF 35 AL zcorreo@
+
+     4,434 MGMT     MARLENE  scruz@ad
+
+     4,435 SABS     SAMUEL A zcorreo@
+
+     4,437 NEBR     NADIA EL ZCORREO@
+
+     4,440 ACLT     ADAN CES alopez@a 206
+
+     4,441 FGR      FEDERICO fgonzale
+
+     4,442 MAGG     MARCO AN mgarza@a 206
+
+     4,443 EGG      ERASMO G egarza@a 206
+
+     4,444 HLG      HECTOR L hlozano@ 206
+
+     4,445 RAMG     ROMAN AL armirand
+
+     4,448 TECY     TANIA ES zcorreo@
+
+     4,449 GPM      GENESIS  smartine
+
+     4,450 LARG     LUIS ARM zcorreo@
+
+     4,453 NWLL     NEWELL   NEWELL@A
+
+     4,456 VMPG     VICTOR M vperez@a
+
+     4,457 MAAP     MALENI A scruz@ad
+
+     4,458 MEFG     MARTHA E zcorreo@
+
+     4,459 MJTG     MARIA JO jdavila@
+
+     4,460 VAOS     VANESA A zcorreo@
+
+     4,461 jcdl     JUAN CAR jdavila@
+
+     4,462 MDMQ     MARESA D gcastane
+
+     4,463 SMCF     SONIA MA zcorreo@
+
+     4,464 LHR      LETICIA  zcorreo@
+
+     4,465 DDTRF2   USUARIO  jmendoza
+
+     4,467 NGRV     NORALBA  jmendoza
+
+     4,470 CAAG     CESAR AR cavila@a
+
+     4,476 MGBG     MARIA GU jmendoza
+
+     4,478 MMVC     MAXIMINO zcorreo@
+
+     4,480 ARNM     ALMA ROS jlopez@a
+
+     4,482 MLRB     MARIA DE jlopez@a
+
+     4,485 JJS      JULIA JA gcastane
+
+     4,487 ASSR     ARANTXA
+
+     4,491 JOGM     JOSE AAR zcorreo@
+
+     4,492 KBL      KASSANDR gcastane
+
+     4,494 MMC      MARISELA cuauxt@a
+
+     4,495 LAPG     LAURA AL vtaesp3@
+
+     4,496 AIRG     AIDE CAR gcastane
+
+     4,497 JARH     JESUS AA mguerrer
+
+     4,499 ABL      AIDA BOL FHERNAND
+
+     4,500 KVZM     KARLA VA fhernand
+
+     4,504 ASHZ     ANDREA S cuauxt@a
+
+     4,505 JEGA     JUANA ER fhernand
+
+     4,511 NAMZ     NYDIA AR amarisca
+
+     4,512 JOCR     JORGE AN ceprod@a
+
+     4,513 SAME1    SALTILLO grodrigu
+
+     4,514 SAME2    SALTILLO grodrigu
+
+     4,515 MAZM     MARIA DE jmendoza
+
+     4,516 CJMS     CLAUDIA  JMENDOZA
+
+     4,517 TJMD     TERESA D jdavila@
+
+     4,518 JTO      JENOVEVA epauli@a
+
+     4,519 MSLA     MARIA DE epauli@a
+
+     4,520 HSM      HORTENCI epauli@a
+
+     4,521 DYOM     DAFNE YA scruz@ad
+
+     4,523 SLML     SAGRARIO gcastane
+
+     4,524 ABDS     ANA BELE gcastane
+
+     4,525 JJAM     JAIR DE  jalvear@
+
+     4,528 MZG      MARINA Z cuaux@ad
+
+     4,529 PGJ      PATRICIA jdavila@
+
+     4,530 IMSV     ITZEL MA zcorreo@
+
+     4,531 MTMS     MARIA TE jdavila@
+
+     4,532 SLRQ     SANDRA L jdavila@
+
+     4,533 AYSV     ALONDRA  epauli@a
+
+     4,534 CLFM     CARMEN L zcorreo@
+
+     4,535 ODG      OSCAR DI
+
+     4,536 CBO      CELIA BL gcastane
+
+     4,539 RMCR     REGINA M epauli@a
+
+     4,541 EVSZ     ESTEFANY smartine
+
+     4,542 AGS      ADRIANA  SMARTINE
+
+     4,543 EALH     EDUARDO  SMARTINE
+
+     4,544 AGMR     ARTURO G SMARTINE
+
+     4,545 RSED     REBECA S smartine
+
+     4,546 JRHR     JOSE REY auxt@ado
+
+     4,549 MICP     MITZEL A zcorreo@
+
+     4,551 MRM      MARIO RI
+
+     4,552 BZM      BEIDA ZA fhernand
+
+     4,553 ELC      ESTHER L fhernade
+
+     4,554 LEOA     LUZ ELEN fhernand
+
+     4,557 CHB      CYNDY HE fhernade
+
+     4,558 PMOI     PALOMA M smartine
+
+     4,559 MAMT     MARGARIT smartine
+
+     4,561 VMEG     VALERIA  smartine
+
+     4,562 PSMO     PEDRO SE smartine
+
+     4,563 DLC      DANIELA  smartine
+
+     4,564 PLTRF2   PABLO LI
+
+     4,566 JAGS     JOSE ALF agarcia@
+
+     4,570 MAE      MAE      mae@ados
+
+     4,571 CYRB     CARLOS Y crivera@
+
+     4,573 ALCS     ALEJANDR scruz@ad
+
+     4,574 AMPG     ALEJANDR epauli@a
+
+     4,576 AZOR     AZOR     azor@ado
+
+     4,577 SLRP     SANDRA L mguerrer
+
+     4,578 CNRC     CLAUDIA  smartine
+
+     4,579 SAMG     SERGIO A smartine
+
+     4,581 RSPC     RICARDO  gcastane
+
+     4,584 PJMF     PERLA JU gcastane
+
+     4,585 BECG     BELINDA  mguerrer
+
+     4,595 MERC     MARIA ES jmendoza
+
+     4,596 CBDM     CARMEN B zcorreo@
+
+     4,598 SAMOS2   SALTILLO epauli@a
+
+     4,599 11AT     ATN. CTE epauli@a
+
+     4,600 SAMOS1   SALTILLO epauli@a
+
+     4,601 SAELEC   SALTILLO epauli@a
+
+     4,603 MVCV     MARLENE  epauli@a
+
+     4,604 GEAL     GUILLERM zcorreo@
+
+     4,605 ELGG     ELIUD GO gcastane
+
+     4,606 IDZ      IVAN DIA idiaz@ad
+
+     4,607 AAMR     ANTONIO  gcastane
+
+     4,608 MFO      MARIELA  hterraza
+
+     4,611 GADP     GABRIELA hterraza
+
+     4,612 AMGR     ALICIA M scruz@ad
+
+     4,614 CASA     CARLOS A
+
+     4,616 JAZR     JUAN ANT zcorreo@
+
+     4,617 LEV      LUIS ESQ lesquive 402
+
+     4,619 EGL      ERNESTO  eguerra@
+
+     4,622 FALG     FELIX AL flopez@a
+
+     4,626 DIAM     DAVID IS dalfaro@
+
+     4,627 NSB      NANCY SE smartine
+
+     4,628 PGVM     PAULINA  jmendoza
+
+     4,629 BKOF     BLANCA K scruz@ad
+
+     4,630 RFANUAL  RFANUAL  zcorreo@
+
+     4,632 BIGG     BRANDON  bgarcia@
+
+     4,633 MHM      MIGUEL H mhernand
+
+     4,634 AGGO     ARMANDO  armando0
+
+     4,636 Eti      Etiqueta zcorreo@ GER
+
+     4,637 DAEV     DENILSON almacen1
+
+     4,638 JCR      JULIO CH jchacon@ 408
+
+     4,639 MAAG     MARIO AL mguerrer
+
+     4,640 JVHQ     JOSE VIC vhernand
+
+     4,642 BRAV     BRENDA R credsalt
+
+     4,643 SACRED   CREDITOS credsalt
+
+     4,647 rcresurt RESURTE  zcorreo@
+
+     4,648 ELEC7    ELECTRON
+
+     4,650 LEMP     LUZ ELEN scruz@ad
+
+     4,651 AARE     ALMA ALE epauli@a
+
+     4,652 VEHF     VERONICA smartine
+
+     4,653 DAHV     DANIEL A smartine
+
+     4,654 AIMV     ALEXIS I gcastane
+
+     4,655 JUMA     JUAN EDU jdavila@
+
+     4,656 KJEL     KEVIN DE jchacon@
+
+     4,657 CYTS     CESIA YA scruz@ad
+
+     4,660 JMM      JOEL MOR
+
+     4,661 JJLG     JULIA JA ventaenl
+
+     4,662 TRF21    USUARIO  zcorreo@
+
+     4,664 CAVC     ANDREA C smartine
+
+     4,667 74       NO SABE  ventaenl
+
+     4,668 1        ACCO     aayala@a
+
+     4,669 DRP      DAVID RA aayala@a
+
+     4,670 SIS10    JOSE ANG desarrol
+
+    11,848 LESS     LUZ ESTH zcorreo@
+
+    11,878 TRF27    RF 27 TI zcorreo@
+
+    11,881 TRF28    RF 28 TI zcorreo@
+
+    12,034 NAHC     NELLY AR saltillo
+
+    12,091 CMMR     CLAUDIA  zcorreo@
+
+ 9,999,996 alestra  ALMACEN  zcorreo@ GER
+
+ 9,999,999 verifica verifica zcorreo@
+

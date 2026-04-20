@@ -1,0 +1,2 @@
+1729156884797
+C:\Users\sis10\Progress\Developer Studio 12.8\workspace\RestADOSASysAdmin\.sonarlint/adosa.schema

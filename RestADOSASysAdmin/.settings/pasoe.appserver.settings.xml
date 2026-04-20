@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<module-content version="12.8">
+    <module id="91d13306-554c-43f6-b999-d76411b77fb7" name="RestADOSASysAdmin">
+        <resource path="AppServer" publish="true"/>
+    </module>
+</module-content>

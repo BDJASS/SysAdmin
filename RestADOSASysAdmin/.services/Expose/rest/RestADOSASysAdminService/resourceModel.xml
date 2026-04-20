@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<prgs:model xmlns:prgs="http://www.progress.com/caf/camel/component/prgrs" id="resourceModel">
+  <prgs:resource consumes="application/json" name="_Usuarios" path="/Usuarios" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/usuario.pidl::com.progress.openedge.pdt.bpmbindings" name="usuario..loginUsuario" produces="application/json" verb="GET">
+      <prgs:param name="IdUser" type="QUERY"/>
+      <prgs:param name="HisPassword" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_Password" path="/Password" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/password.pidl::com.progress.openedge.pdt.bpmbindings" name="password..BuscaUsr" produces="application/json" verb="GET">
+      <prgs:param name="vCorreo" type="QUERY"/>
+    </prgs:operation>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/password.pidl::com.progress.openedge.pdt.bpmbindings" name="password..ActPassword" produces="application/json" verb="POST">
+      <prgs:param name="ipUser" type="QUERY"/>
+      <prgs:param name="ipPassword" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_Almacen" path="/Almacen" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/almacen.pidl::com.progress.openedge.pdt.bpmbindings" name="almacen..GetAlmacen" produces="application/json" verb="GET">
+      <prgs:param name="IdAlm" type="QUERY"/>
+    </prgs:operation>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/almacen.pidl::com.progress.openedge.pdt.bpmbindings" name="almacen..PutAlmacen" produces="application/json" verb="PUT"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/almacen.pidl::com.progress.openedge.pdt.bpmbindings" name="almacen..PostAlmacen" produces="application/json" verb="POST"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/almacen.pidl::com.progress.openedge.pdt.bpmbindings" name="almacen..DeleteAlmacen" produces="application/json" verb="DELETE">
+      <prgs:param name="IdAlm" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_RolesAdm" path="/RolesAdm" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/roles.pidl::com.progress.openedge.pdt.bpmbindings" name="roles..GetRoles" produces="application/json" verb="GET">
+      <prgs:param name="IdRol" type="QUERY"/>
+    </prgs:operation>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/roles.pidl::com.progress.openedge.pdt.bpmbindings" name="roles..PutRoles" produces="application/json" verb="PUT"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/roles.pidl::com.progress.openedge.pdt.bpmbindings" name="roles..PostRoles" produces="application/json" verb="POST"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/roles.pidl::com.progress.openedge.pdt.bpmbindings" name="roles..DeleteRoles" produces="application/json" verb="DELETE">
+      <prgs:param name="IdRol" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_ModulosAdm" path="/ModulosAdm" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/modulos.pidl::com.progress.openedge.pdt.bpmbindings" name="modulos..GetModulos" produces="application/json" verb="GET">
+      <prgs:param name="IdModulo" type="QUERY"/>
+    </prgs:operation>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/modulos.pidl::com.progress.openedge.pdt.bpmbindings" name="modulos..PutModulos" produces="application/json" verb="PUT"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/modulos.pidl::com.progress.openedge.pdt.bpmbindings" name="modulos..PostModulos" produces="application/json" verb="POST"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/modulos.pidl::com.progress.openedge.pdt.bpmbindings" name="modulos..DeleteModulos" produces="application/json" verb="DELETE">
+      <prgs:param name="IdModulo" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_ClaseCteAdm" path="/ClaseCteAdm" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/clasecte.pidl::com.progress.openedge.pdt.bpmbindings" name="clasecte..GetClaseCte" produces="application/json" verb="GET">
+      <prgs:param name="IdClaseCte" type="QUERY"/>
+    </prgs:operation>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/clasecte.pidl::com.progress.openedge.pdt.bpmbindings" name="clasecte..PutClaseCte" produces="application/json" verb="PUT"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/clasecte.pidl::com.progress.openedge.pdt.bpmbindings" name="clasecte..PostClaseCte" produces="application/json" verb="POST"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/clasecte.pidl::com.progress.openedge.pdt.bpmbindings" name="clasecte..DeleteClaseCte" produces="application/json" verb="DELETE">
+      <prgs:param name="IdClaseCte" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_UbiVtaAdm" path="/UbiVtaAdm" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/ubivta.pidl::com.progress.openedge.pdt.bpmbindings" name="ubivta..GetUbivta" produces="application/json" verb="GET">
+      <prgs:param name="IdUbiVta" type="QUERY"/>
+    </prgs:operation>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/ubivta.pidl::com.progress.openedge.pdt.bpmbindings" name="ubivta..PutUbiVta" produces="application/json" verb="PUT"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/ubivta.pidl::com.progress.openedge.pdt.bpmbindings" name="ubivta..PostUbiVta" produces="application/json" verb="POST"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/ubivta.pidl::com.progress.openedge.pdt.bpmbindings" name="ubivta..DeleteUbiVta" produces="application/json" verb="DELETE">
+      <prgs:param name="IdUbiVta" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_UsuariosAdm" path="/UsuariosAdm" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/admusuarios.pidl::com.progress.openedge.pdt.bpmbindings" name="admusuarios..LlenaUsuario" produces="application/json" verb="GET">
+      <prgs:param name="IdUser" type="QUERY"/>
+    </prgs:operation>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/admusuarios.pidl::com.progress.openedge.pdt.bpmbindings" name="admusuarios..PutUsuarios" produces="application/json" verb="PUT"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/admusuarios.pidl::com.progress.openedge.pdt.bpmbindings" name="admusuarios..PostUsuarios" produces="application/json" verb="POST"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/admusuarios.pidl::com.progress.openedge.pdt.bpmbindings" name="admusuarios..DeleteUsuarios" produces="application/json" verb="DELETE">
+      <prgs:param name="IdUser" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_FuncionalidadAdm" path="/FuncionalidadAdm" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/funcionalidad.pidl::com.progress.openedge.pdt.bpmbindings" name="funcionalidad..GetFuncionalidad" produces="application/json" verb="GET">
+      <prgs:param name="IdFunc" type="QUERY"/>
+    </prgs:operation>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/funcionalidad.pidl::com.progress.openedge.pdt.bpmbindings" name="funcionalidad..PutFuncionalidad" produces="application/json" verb="PUT"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/funcionalidad.pidl::com.progress.openedge.pdt.bpmbindings" name="funcionalidad..PostFuncionalidad" produces="application/json" verb="POST"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/funcionalidad.pidl::com.progress.openedge.pdt.bpmbindings" name="funcionalidad..DeleteFuncionalidad" produces="application/json" verb="DELETE">
+      <prgs:param name="IdFunc" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_MovCartreraAdm" path="/MovCarteraAdm" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/movcartera.pidl::com.progress.openedge.pdt.bpmbindings" name="movcartera..GetMovCartera" produces="application/json" verb="GET">
+      <prgs:param name="IdMC" type="QUERY"/>
+    </prgs:operation>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/movcartera.pidl::com.progress.openedge.pdt.bpmbindings" name="movcartera..PutMovCartera" produces="application/json" verb="PUT"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/movcartera.pidl::com.progress.openedge.pdt.bpmbindings" name="movcartera..PostMovCartera" produces="application/json" verb="POST"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/movcartera.pidl::com.progress.openedge.pdt.bpmbindings" name="movcartera..DeleteMovCartera" produces="application/json" verb="DELETE">
+      <prgs:param name="IdMC" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_TipoPagoAdm" path="/TipoPagoAdm" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/tipopago.pidl::com.progress.openedge.pdt.bpmbindings" name="tipopago..GetTipoPago" produces="application/json" verb="GET">
+      <prgs:param name="IdTP" type="QUERY"/>
+    </prgs:operation>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/tipopago.pidl::com.progress.openedge.pdt.bpmbindings" name="tipopago..PutTipoPago" produces="application/json" verb="PUT"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/tipopago.pidl::com.progress.openedge.pdt.bpmbindings" name="tipopago..PostTipoPago" produces="application/json" verb="POST"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/tipopago.pidl::com.progress.openedge.pdt.bpmbindings" name="tipopago..DeleteTipoPago" produces="application/json" verb="DELETE">
+      <prgs:param name="IdTP" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_ParametrosAdm" path="/ParametrosAdm" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/parametro.pidl::com.progress.openedge.pdt.bpmbindings" name="parametro..PutParametros" produces="application/json" verb="PUT"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/parametro.pidl::com.progress.openedge.pdt.bpmbindings" name="parametro..PostParametros" produces="application/json" verb="POST"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/parametro.pidl::com.progress.openedge.pdt.bpmbindings" name="parametro..DeleteParametros" produces="application/json" verb="DELETE">
+      <prgs:param name="IdURL" type="QUERY"/>
+    </prgs:operation>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/parametro.pidl::com.progress.openedge.pdt.bpmbindings" name="parametro..GetParametros" produces="application/json" verb="GET">
+      <prgs:param name="IdURL" type="QUERY"/>
+      <prgs:param name="Parametro" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_SegmentoCteAdm" path="/SegmentoCteAdm" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/segmentocte.pidl::com.progress.openedge.pdt.bpmbindings" name="segmentocte..GetSegmento" produces="application/json" verb="GET">
+      <prgs:param name="IdSegmento" type="QUERY"/>
+    </prgs:operation>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/segmentocte.pidl::com.progress.openedge.pdt.bpmbindings" name="segmentocte..PutSegmento" produces="application/json" verb="PUT"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/segmentocte.pidl::com.progress.openedge.pdt.bpmbindings" name="segmentocte..PostSegmento" produces="application/json" verb="POST"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/segmentocte.pidl::com.progress.openedge.pdt.bpmbindings" name="segmentocte..DeleteSegmento" produces="application/json" verb="DELETE">
+      <prgs:param name="IdSegmento" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_ZonaAdm" path="/ZonaAdm" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/zona.pidl::com.progress.openedge.pdt.bpmbindings" name="zona..GetZona" produces="application/json" verb="GET">
+      <prgs:param name="IdZona" type="QUERY"/>
+    </prgs:operation>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/zona.pidl::com.progress.openedge.pdt.bpmbindings" name="zona..PutZona" produces="application/json" verb="PUT"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/zona.pidl::com.progress.openedge.pdt.bpmbindings" name="zona..PostZona" produces="application/json" verb="POST"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/zona.pidl::com.progress.openedge.pdt.bpmbindings" name="zona..DeleteZona" produces="application/json" verb="DELETE">
+      <prgs:param name="IdZona" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_UsrPermisos" path="/UsrPermisos" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/permisos.pidl::com.progress.openedge.pdt.bpmbindings" name="permisos..GetPermisos" produces="application/json" verb="GET">
+      <prgs:param name="IdUser" type="QUERY"/>
+    </prgs:operation>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/permisos.pidl::com.progress.openedge.pdt.bpmbindings" name="permisos..PostPermisos" produces="application/json" verb="POST"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/permisos.pidl::com.progress.openedge.pdt.bpmbindings" name="permisos..DeletePermisos" produces="application/json" verb="DELETE">
+      <prgs:param name="IdUser" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_GrupoFuncAdm" path="/GrupoFuncAdm" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/grupofuncionalidad.pidl::com.progress.openedge.pdt.bpmbindings" name="grupofuncionalidad..PutGrupoFunc" produces="application/json" verb="PUT"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/grupofuncionalidad.pidl::com.progress.openedge.pdt.bpmbindings" name="grupofuncionalidad..PostGrupoFunc" produces="application/json" verb="POST"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/grupofuncionalidad.pidl::com.progress.openedge.pdt.bpmbindings" name="grupofuncionalidad..DeleteGrupoFunc" produces="application/json" verb="DELETE">
+      <prgs:param name="IdGrupoFunc" type="QUERY"/>
+    </prgs:operation>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/grupofuncionalidad.pidl::com.progress.openedge.pdt.bpmbindings" name="grupofuncionalidad..GetGrupoFunc" produces="application/json" verb="GET">
+      <prgs:param name="IdModulo" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_IndicadorCob" path="/IndicadorCob" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/indicacioncob.pidl::com.progress.openedge.pdt.bpmbindings" name="indicacioncob..Getindicacion" produces="application/json" verb="GET">
+      <prgs:param name="ipIndCob" type="QUERY"/>
+    </prgs:operation>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/indicacioncob.pidl::com.progress.openedge.pdt.bpmbindings" name="indicacioncob..PutIndicacion" produces="application/json" verb="PUT"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/indicacioncob.pidl::com.progress.openedge.pdt.bpmbindings" name="indicacioncob..PostIndicacion" produces="application/json" verb="POST"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/indicacioncob.pidl::com.progress.openedge.pdt.bpmbindings" name="indicacioncob..DeleteIndicacion" produces="application/json" verb="DELETE">
+      <prgs:param name="IdIndCob" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_CatCobrador" path="/CatCobrador" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/catcobrador.pidl::com.progress.openedge.pdt.bpmbindings" name="catcobrador..getcatalogo" produces="application/json" verb="GET">
+      <prgs:param name="ipCobrador" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_RelCobPDF" path="/RelCobPDF" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/relacioncobpdf.pidl::com.progress.openedge.pdt.bpmbindings" name="relacioncobpdf..GetRelCob" produces="application/json" verb="GET">
+      <prgs:param name="Folio" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_EstatusSolCred" path="/EstatusSolCred" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/estsolcred.pidl::com.progress.openedge.pdt.bpmbindings" name="estsolcred..GetEstatus" produces="application/json" verb="GET">
+      <prgs:param name="IdEstatus" type="QUERY"/>
+    </prgs:operation>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/estsolcred.pidl::com.progress.openedge.pdt.bpmbindings" name="estsolcred..PutEstatus" produces="application/json" verb="PUT"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/estsolcred.pidl::com.progress.openedge.pdt.bpmbindings" name="estsolcred..PostEstatus" produces="application/json" verb="POST"/>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/estsolcred.pidl::com.progress.openedge.pdt.bpmbindings" name="estsolcred..DeleteEstatus" produces="application/json" verb="DELETE">
+      <prgs:param name="IdEstatus" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_ClienteTotSaldo" path="/ClienteTotSaldo" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/clitotsaldo.pidl::com.progress.openedge.pdt.bpmbindings" name="clitotsaldo..GetTotalSaldo" produces="application/json" verb="GET">
+      <prgs:param name="IdCliente" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_RelacionCobranza" path="/RelacionCobranza" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/RelacionCobranza.pidl::com.progress.openedge.pdt.bpmbindings" name="RelacionCobranza..PostCobranza" produces="application/json" verb="POST">
+      <prgs:param name="User" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_RelacionCobranzaConsulta" path="/RelacionCobranzaConsulta" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/consrelcob.pidl::com.progress.openedge.pdt.bpmbindings" name="consrelcob..ConsultaRelacion" produces="application/json" verb="GET">
+      <prgs:param name="Cliente" type="QUERY"/>
+      <prgs:param name="FecIni" type="QUERY"/>
+      <prgs:param name="FecFin" type="QUERY"/>
+      <prgs:param name="RelCob" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_DetalleDevolucion" path="/DetalleDevolucion" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/detdevolucion.pidl::com.progress.openedge.pdt.bpmbindings" name="detdevolucion..GetDetDevolucion" produces="application/json" verb="GET">
+      <prgs:param name="IdDev" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_EstadoCuentaCli" path="/EstadoCuentaCli" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/estadoctacli.pidl::com.progress.openedge.pdt.bpmbindings" name="estadoctacli..GetEstadoCtaCli" produces="application/json" verb="GET">
+      <prgs:param name="IdCliente" type="QUERY"/>
+      <prgs:param name="Fecha" type="QUERY"/>
+      <prgs:param name="TasaInt" type="QUERY"/>
+      <prgs:param name="IdUser" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_Agente" path="/Agente" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/agentes.pidl::com.progress.openedge.pdt.bpmbindings" name="agentes..GetAgentes" produces="application/json" verb="GET">
+      <prgs:param name="IdVendedor" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_RepAnalisisSaldos" path="/RepAnalisisSaldos" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/reporteanalisissaldos.pidl::com.progress.openedge.pdt.bpmbindings" name="reporteanalisissaldos..ReporteAnalisisSaldos" produces="application/json" verb="GET">
+      <prgs:param name="FecIni" type="QUERY"/>
+      <prgs:param name="FecFin" type="QUERY"/>
+      <prgs:param name="Dias" type="QUERY"/>
+      <prgs:param name="Clase" type="QUERY"/>
+      <prgs:param name="Zona" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_CatSucursales" path="/CatSucursales" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/sucursales.pidl::com.progress.openedge.pdt.bpmbindings" name="sucursales..GetSucursales" produces="application/json" verb="GET"/>
+  </prgs:resource>
+</prgs:model>
