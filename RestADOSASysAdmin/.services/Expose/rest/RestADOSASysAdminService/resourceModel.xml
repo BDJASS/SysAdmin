@@ -233,4 +233,9 @@
   <prgs:resource consumes="application/json" name="_CatSucursales" path="/CatSucursales" produces="application/json">
     <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/sucursales.pidl::com.progress.openedge.pdt.bpmbindings" name="sucursales..GetSucursales" produces="application/json" verb="GET"/>
   </prgs:resource>
+  <prgs:resource consumes="application/json" name="_Usuarios_Modulo" path="/Usuarios/Modulo" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/usuariosmodulo.pidl::com.progress.openedge.pdt.bpmbindings" name="usuariosmodulo..GetUsuariosModulo" produces="application/json" verb="GET">
+      <prgs:param name="IdModulo" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
 </prgs:model>
