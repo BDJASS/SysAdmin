@@ -43,13 +43,13 @@ PROCEDURE loginUsuario:
     IF SETUSERID(Id-User,"sistema","DICTDB") <> TRUE THEN DO:
         UNDO, THROW NEW Progress.Lang.AppError("El Userid no esta registrado en el sistema.").
     END.
-    ASSIGN His-Password = REPLACE(His-Password,"Ã±","ñ")
-           His-Password = REPLACE(His-Password,"Ã","Ñ")
+    ASSIGN His-Password = REPLACE(His-Password,"Ã±","ï¿½")
+           His-Password = REPLACE(His-Password,"ï¿½","ï¿½")
            His-Password = REPLACE(His-Password,CHR(145),"").
     
     EMPTY TEMP-TABLE ttUsuario.
     FOR FIRST Usuario WHERE Usuario.Id-User = Id-User NO-LOCK:
-        IF REPLACE(REPLACE(Usuario.His-Password,"¤","ñ"),"¥","Ñ") <> His-Password THEN DO:
+        IF REPLACE(REPLACE(Usuario.His-Password,"ï¿½","ï¿½"),"ï¿½","ï¿½") <> His-Password THEN DO:
             NEXT.
         END.
          
@@ -101,6 +101,29 @@ PROCEDURE loginUsuario:
         
         //ASSIGN ttUsuario.hisPassword = "".
     
+        RUN programas/auditoria.p (
+            INPUT Id-User,
+            INPUT "oeSysAdmin",
+            INPUT "Acceso al sistema",
+            INPUT "usuario.p",
+            INPUT "GET",
+            INPUT "Login exitoso",
+            INPUT "/Usuarios",
+            INPUT NO   
+        ).
         RELEASE ttUsuario.
+    END.
+    FIND FIRST ttUsuario NO-LOCK NO-ERROR.
+    IF NOT AVAILABLE ttUsuario THEN DO:
+        RUN programas/auditoria.p (
+            INPUT Id-User,
+            INPUT "oeSysAdmin",
+            INPUT "Acceso al sistema",
+            INPUT "usuario.p",
+            INPUT "GET",
+            INPUT "Password incorrecto o usuario no encontrado",
+            INPUT "/Usuarios",
+            INPUT YES 
+        ).
     END.
 END PROCEDURE.

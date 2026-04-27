@@ -7,6 +7,4 @@
     <propathentry env="gui" kind="con" path="com.openedge.pdt.text.GUI_LIBRARIES" platform="All"/>
     <propathentry env="tty" kind="con" path="com.openedge.pdt.text.TTY_LIBRARIES" platform="All"/>
     <propathentry env="all" kind="con" path="com.openedge.pdt.text.DLC_PATHS" platform="All"/>
-    <propathentry env="all" kind="dir" path="\\adosa14\desarrollo\includes" platform="Windows"/>
-    <propathentry env="all" kind="dir" path="\\adosa14\desarrollo\procs" platform="Windows"/>
 </propath>
