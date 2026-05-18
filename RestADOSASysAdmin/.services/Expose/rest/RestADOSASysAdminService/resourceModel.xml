@@ -238,4 +238,7 @@
       <prgs:param name="IdModulo" type="QUERY"/>
     </prgs:operation>
   </prgs:resource>
+  <prgs:resource consumes="application/json" name="_Aut_Creditos_GestionSolicitud_Desactivar" path="/Aut/Creditos/GestionSolicitud/Solicitud/Desactivar" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/VencerSolicitudesCredito.pidl::com.progress.openedge.pdt.bpmbindings" name="VencerSolicitudesCredito..VencerSolicitudesCredito" produces="application/json" verb="GET"/>
+  </prgs:resource>
 </prgs:model>

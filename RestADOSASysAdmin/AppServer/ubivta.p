@@ -61,7 +61,7 @@ PROCEDURE GetUbivta:
 
     EMPTY TEMP-TABLE ttUbiVta.  
     FOR EACH UbiVta  WHERE UbiVta.Activo = YES AND (IF IdUbiVta <> ? AND IdUbiVta <> "" THEN UbiVta.id-ubivta = IdUbiVta ELSE TRUE) NO-LOCK:  
-        CREATE ttUbiVta.  
+        CREATE ttUbiVta.   
         BUFFER-COPY UbiVta TO ttUbiVta. 
         ASSIGN  
             ttUbiVta.IdUbiVta    = UbiVta.Id-Ubivta
