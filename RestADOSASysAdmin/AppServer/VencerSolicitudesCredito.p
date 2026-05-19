@@ -317,7 +317,7 @@ PROCEDURE EnviarCorreoVencimiento:
     DEFINE VARIABLE cMailPara      AS CHARACTER NO-UNDO.
     DEFINE VARIABLE cFechaHora     AS CHARACTER NO-UNDO.
     DEFINE VARIABLE cContenidoHTML AS LONGCHAR  NO-UNDO.
-    DEFINE VARIABLE cFilas         AS CHARACTER NO-UNDO INITIAL "".
+    DEFINE VARIABLE cFilas         AS LONGCHAR  NO-UNDO.
     DEFINE VARIABLE cNombreArchivo AS CHARACTER NO-UNDO.
     DEFINE VARIABLE cRutaHTML      AS CHARACTER NO-UNDO.
 
@@ -327,23 +327,26 @@ PROCEDURE EnviarCorreoVencimiento:
                      " solicitud(es) vencida(s) al " + STRING(TODAY, "99/99/9999")
         cMailPara  = pcCorreos.
 
-    /* Armar filas de la tabla resumen */
+    /* Armar filas de la tabla resumen.
+       Cada </td> lleva CHR(10) para evitar que el SMTP parta la linea
+       en medio de una etiqueta HTML al superar el limite de longitud. */
     FOR EACH ttVencidas:
         cFilas = cFilas +
-            '<tr style="border-bottom:1px solid #eeeeee;">' +
+            '<tr style="border-bottom:1px solid #eeeeee;">' + CHR(10) +
             '<td style="padding:8px;font-family:Arial,sans-serif;font-size:12px;color:#333333;font-weight:bold;">' +
-            STRING(ttVencidas.IdSolicitud) + '</td>' +
+            STRING(ttVencidas.IdSolicitud) + '</td>' + CHR(10) +
             '<td style="padding:8px;font-family:Arial,sans-serif;font-size:12px;color:#333333;">' +
-            ttVencidas.RazonSocial + '</td>' +
+            ttVencidas.RazonSocial + '</td>' + CHR(10) +
             '<td style="padding:8px;font-family:Arial,sans-serif;font-size:12px;color:#333333;">' +
-            ttVencidas.RFCFiscal + '</td>' +
+            ttVencidas.RFCFiscal + '</td>' + CHR(10) +
             '<td style="padding:8px;font-family:Arial,sans-serif;font-size:12px;color:#333333;">' +
-            STRING(ttVencidas.FecReg, "99/99/9999") + '</td>' +
+            STRING(ttVencidas.FecReg, "99/99/9999") + '</td>' + CHR(10) +
             '<td style="padding:8px;font-family:Arial,sans-serif;font-size:12px;color:#333333;">' +
-            ttVencidas.Motivo + '</td>' +
-            '</tr>'.
+            ttVencidas.Motivo + '</td>' + CHR(10) +
+            '</tr>' + CHR(10).
     END.
 
+    /* Parte 1: todo el HTML hasta el <tbody> (antes de las filas dinamicas) */
     cContenidoHTML =
 '<!DOCTYPE html>' +
 '<html><head>' +
@@ -355,21 +358,15 @@ PROCEDURE EnviarCorreoVencimiento:
 '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f4f4;padding:20px 0;">' +
 '<tr><td align="center">' +
 '<table width="650" cellpadding="0" cellspacing="0" border="0" style="background-color:#ffffff;">' +
-
-/* Header naranja - estado Vencida */
 '<tr><td style="background-color:#e67e22;padding:30px;text-align:center;">' +
 '<h1 style="margin:0;color:#ffffff;font-size:24px;font-family:Arial,sans-serif;font-weight:bold;">SOLICITUDES DE CREDITO VENCIDAS</h1>' +
 '<p style="margin:10px 0 0 0;color:#ffffff;font-size:14px;font-family:Arial,sans-serif;">Automatizacion de Vencimiento - Sistema ADOSA</p>' +
 '</td></tr>' +
-
-/* Cuerpo */
 '<tr><td style="padding:30px;">' +
 '<p style="margin:0 0 20px 0;font-family:Arial,sans-serif;font-size:14px;color:#333333;line-height:1.6;">' +
 'El proceso automatico de vencimiento ejecutado el <strong>' + cFechaHora + '</strong> ' +
 'encontro <strong>' + STRING(piTotal) + '</strong> solicitud(es) que superaron el tiempo limite ' +
 'sin ser atendidas y fueron marcadas como <strong style="color:#e67e22;">Vencidas</strong>.</p>' +
-
-/* Criterios */
 '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#fff8f0;padding:15px;margin-bottom:20px;border-left:4px solid #e67e22;">' +
 '<tr><td>' +
 '<h3 style="margin:0 0 8px 0;font-family:Arial,sans-serif;font-size:13px;color:#a04000;">CRITERIOS APLICADOS</h3>' +
@@ -378,9 +375,7 @@ PROCEDURE EnviarCorreoVencimiento:
 '&#10003; <strong>72 horas habiles</strong> sin respuesta desde el registro (Lunes a Viernes).<br>' +
 '&#10003; Fines de semana <strong>no</strong> se contabilizan.' +
 '</p>' +
-'</td></tr></table>' +   
-
-/* Tabla de solicitudes vencidas */
+'</td></tr></table>' +
 '<h2 style="margin:0 0 15px 0;font-family:Arial,sans-serif;font-size:16px;color:#333333;font-weight:bold;">DETALLE DE SOLICITUDES VENCIDAS</h2>' +
 '<table width="100%" cellpadding="0" cellspacing="0" border="1" style="border-collapse:collapse;border-color:#dddddd;">' +
 '<thead>' +
@@ -392,11 +387,14 @@ PROCEDURE EnviarCorreoVencimiento:
 '<th style="padding:10px;font-family:Arial,sans-serif;font-size:12px;color:#ffffff;text-align:left;">Motivo</th>' +
 '</tr>' +
 '</thead>' +
-'<tbody>' +
-cFilas +
-'</tbody></table>' +
+'<tbody>'.
 
-/* Nota */
+    /* Parte 2: filas dinamicas — LONGCHAR concatenado por separado */
+    cContenidoHTML = cContenidoHTML + cFilas.
+
+    /* Parte 3: cierre de tabla y resto del correo */
+    cContenidoHTML = cContenidoHTML +
+'</tbody></table>' +
 '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#fdf2f2;padding:18px 20px;margin-top:20px;border-left:4px solid #c0392b;">' +
 '<tr><td>' +
 '<p style="margin:0 0 6px 0;font-family:Arial,sans-serif;font-size:13px;color:#7b241c;font-weight:bold;">AVISO - USO INTERNO EQUIPO DE CREDITOS</p>' +
@@ -406,15 +404,11 @@ cFilas +
 'Por favor darle seguimiento y, si aplica, orientarlo para que presente una nueva solicitud.' +
 '</p>' +
 '</td></tr></table>' +
-
 '</td></tr>' +
-
-/* Footer */
 '<tr><td style="background-color:#f8f9fa;padding:20px;text-align:center;border-top:1px solid #eeeeee;">' +
 '<p style="margin:0 0 5px 0;font-family:Arial,sans-serif;font-size:11px;color:#666666;font-weight:bold;">ABASTECEDORA DE OFICINAS SA DE CV | Todos los derechos reservados.</p>' +
 '<p style="margin:5px 0 0 0;font-family:Arial,sans-serif;font-size:11px;color:#999999;">Mensaje automatico. Por favor no responder a este correo.</p>' +
 '</td></tr>' +
-
 '</table></td></tr></table>' +
 '</body></html>'.
 
