@@ -164,7 +164,7 @@ PROCEDURE VencerSolicitudesCredito:
     /* ===== Escanear solicitudes pendientes ===== */
     FOR EACH SolCred
         WHERE SolCred.IdEstatus = 1
-          AND (TODAY - SolCred.FecReg) >= 5
+          AND (TODAY - SolCred.FecReg) >= 6
         NO-LOCK:
 
         ASSIGN
