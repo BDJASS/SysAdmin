@@ -89,7 +89,8 @@ PROCEDURE VencerRegistro:
 
     DO TRANSACTION ON ERROR UNDO, RETURN:
         ASSIGN
-            bfSolCred.IdEstatus = 5.
+            bfSolCred.IdEstatus = 5
+            bfSolCred.FecAlta   = TODAY.  /* Ticket 2130: fecha de vencimiento */
         RELEASE bfSolCred.
 
         ASSIGN

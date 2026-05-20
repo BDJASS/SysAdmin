@@ -26,6 +26,10 @@
     2026-05-19  SIS10            Creacion. Barrido inicial para asignar
                                  his-password = Id-Prov a proveedores sin
                                  contrasena. Nuevo campo agregado a tabla Prov.
+    2026-05-19  SIS10            Fix: bfProv.Id-Prov accedido despues de RELEASE
+                                 causaba que CATCH disparara iOmitidos en cada
+                                 registro actualizado. Se agrego variable local
+                                 iIdProvActual para capturar el Id antes de RELEASE.
   ----------------------------------------------------------------------*/
 
 BLOCK-LEVEL ON ERROR UNDO, THROW.
@@ -44,10 +48,11 @@ PROCEDURE PasswordDefaultProveedores:
     DEFINE OUTPUT PARAMETER oOmitidos   AS INTEGER   NO-UNDO.
     DEFINE OUTPUT PARAMETER oMensaje    AS CHARACTER NO-UNDO.
 
-    DEFINE VARIABLE cHabilitado  AS CHARACTER NO-UNDO INITIAL "0".
-    DEFINE VARIABLE iActualizados AS INTEGER  NO-UNDO INITIAL 0.
-    DEFINE VARIABLE iOmitidos    AS INTEGER   NO-UNDO INITIAL 0.
-    DEFINE VARIABLE lOk          AS LOGICAL   NO-UNDO.
+    DEFINE VARIABLE cHabilitado   AS CHARACTER NO-UNDO INITIAL "0".
+    DEFINE VARIABLE iActualizados AS INTEGER   NO-UNDO INITIAL 0.
+    DEFINE VARIABLE iOmitidos     AS INTEGER   NO-UNDO INITIAL 0.
+    DEFINE VARIABLE lOk           AS LOGICAL   NO-UNDO.
+    DEFINE VARIABLE iIdProvActual AS INTEGER   NO-UNDO INITIAL 0.
 
     DEFINE BUFFER bfProv FOR Prov.
 
@@ -97,6 +102,9 @@ PROCEDURE PasswordDefaultProveedores:
             NEXT.
         END.
 
+        /* Guardar Id antes del RELEASE para usarlo en el log */
+        iIdProvActual = bfProv.Id-Prov.
+
         DO TRANSACTION ON ERROR UNDO, NEXT:
             ASSIGN
                 bfProv.his-password = STRING(bfProv.Id-Prov).
@@ -106,14 +114,14 @@ PROCEDURE PasswordDefaultProveedores:
 
             LOG-MANAGER:WRITE-MESSAGE(
                 SUBSTITUTE("  OK Id-Prov=&1 | password=&2",
-                STRING(bfProv.Id-Prov), STRING(bfProv.Id-Prov))
+                STRING(iIdProvActual), STRING(iIdProvActual))
             ).
 
             CATCH e AS Progress.Lang.Error:
                 iOmitidos = iOmitidos + 1.
                 LOG-MANAGER:WRITE-MESSAGE(
                     SUBSTITUTE("  ERROR Id-Prov=&1 | &2",
-                    STRING(Prov.Id-Prov), e:GetMessage(1)), "SYSADMIN").
+                    STRING(iIdProvActual), e:GetMessage(1)), "SYSADMIN").
             END CATCH.
         END. /* TRANSACTION */
 
@@ -129,4 +137,4 @@ PROCEDURE PasswordDefaultProveedores:
         SUBSTITUTE(">>> PasswordDefaultProveedores fin &1 | &2", STRING(NOW), oMensaje)
     ).
 
-END PROCEDURE.
+END PROCEDURE.     
