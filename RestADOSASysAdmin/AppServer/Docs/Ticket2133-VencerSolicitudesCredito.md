@@ -4,6 +4,7 @@
 **Proyecto:** SysAdmin / RestADOSASysAdmin  
 **Autor:** SIS10 — JASS  
 **Fecha implementación:** 2026-05-18  
+**Última actualización:** 2026-05-19 — Regla cambiada a 5 días calendario (ver §3.1 y §4)  
 **Estatus ticket:** Implementado ✅ — Pendiente de análisis parcial (ver sección 7)
 
 ---
@@ -11,8 +12,12 @@
 ## 1. Descripción
 
 Se requiere implementar una regla automática que cambie el estatus de las solicitudes
-en estado **"Nueva"** a **"Vencida"** una vez transcurridas **72 horas hábiles** desde
-su creación, en caso de que no hayan sido gestionadas.
+en estado **"Nueva"** a **"Vencida"** una vez transcurridas **72 horas** desde su creación,
+en caso de que no hayan sido gestionadas.
+
+> **Nota interna:** La regla real implementada es **5 días calendario** (incluye fines de
+> semana) para dar margen operativo al equipo. Al usuario/cliente se le sigue comunicando
+> como "72 horas" sin cambio en la comunicación externa.
 
 **Objetivo:** Mantener actualizado el flujo de solicitudes, evitando acumulación de
 registros sin atención y facilitando la priorización de casos vigentes.
@@ -21,8 +26,8 @@ registros sin atención y facilitando la priorización de casos vigentes.
 
 ## 2. Alcance
 
-- Evaluar el tiempo transcurrido desde la fecha y hora de creación de la solicitud.
-- Cambiar automáticamente el estatus de **Nueva (1)** a **Vencida (5)** al cumplir 72 horas hábiles.
+- Evaluar el tiempo transcurrido desde la fecha de creación de la solicitud.
+- Cambiar automáticamente el estatus de **Nueva (1)** a **Vencida (5)** al cumplir 5 días calendario desde `FecReg`.
 
 ---
 
@@ -30,8 +35,8 @@ registros sin atención y facilitando la priorización de casos vigentes.
 
 - Toda solicitud en estatus **Nueva (1)** cambia automáticamente después de 72 horas sin gestión.
 - El cambio de estatus se realiza **sin intervención manual**.
-- El cálculo de las 72 horas se basa en la fecha y hora de creación del registro.
-- El conteo de tiempo es continuo según el ticket; **el ajuste a solo días hábiles (Lunes a Viernes) fue una mejora propuesta en la implementación** (ver sección 3.1).
+- El cálculo de las 72 horas se basa en la fecha de creación del registro.
+- El conteo de tiempo es continuo según el ticket; **la regla real implementada usa 5 días calendario para dar margen operativo** (ver sección 3.1).
 
 ---
 
@@ -40,10 +45,13 @@ registros sin atención y facilitando la priorización de casos vigentes.
 Las siguientes decisiones **no estaban en la descripción original del ticket** y fueron
 planteadas e implementadas durante el desarrollo:
 
-**a) Conteo solo en días hábiles (Lunes a Viernes)**
-El ticket indica que el cálculo es continuo (incluye fines de semana). Se propuso y
-acordó cambiar a horas hábiles para evitar que solicitudes creadas el viernes
-vencieran durante el fin de semana sin que el equipo pudiera atenderlas.
+**a) Regla de 5 días calendario en lugar de 72 horas estrictas**
+El ticket indica "72 horas" sin precisar si incluye fines de semana. La implementación
+inicial usó horas hábiles (Lun-Vie); posteriormente, el equipo de Créditos solicitó
+cambiar a **5 días calendario** (incluye sábado y domingo) para tener mayor margen
+operativo. Al usuario/cliente se le sigue comunicando como "72 horas" sin cambio
+en la comunicación externa.  
+_(Ajuste documentado: 2026-05-19)_
 
 **b) Notificación por correo al equipo de Créditos**
 No estaba contemplado en el ticket. Se implementó un correo resumen enviado
@@ -60,17 +68,15 @@ Se propuso ejecutarlo de **Lunes a Viernes, de 08:00 a 18:00 hrs, cada 3 horas**
 
 ## 4. Reglas de negocio implementadas
 
-**`SolCred.Hora > 0`** (solicitudes con hora de registro):
-- Se calculan las horas hábiles transcurridas desde `FecReg + Hora` hasta el momento de ejecución.
-- Si ≥ 72 horas hábiles → se cambia a **Vencida (5)**.
+**Regla única (desde 2026-05-19):**
 
-**`SolCred.Hora = 0`** (registros previos sin hora registrada):
-- Se calculan los días hábiles transcurridos desde `FecReg` hasta hoy.
-- Si ≥ 4 días hábiles → se cambia a **Vencida (5)**.
-- Aplica solo a la migración de registros históricos que no tienen hora de alta.
+- `(TODAY - SolCred.FecReg) >= 5` → se cambia a **Vencida (5)**.
+- Aplica a **todas** las solicitudes en estatus Nueva (1), independientemente de si tienen hora registrada o no.
+- El conteo es en **días calendario** — sábados y domingos **sí** se contabilizan.
 
-**Conteo de tiempo:** Solo de **Lunes a Viernes**. Sábados y domingos no se contabilizan.  
-*Ejemplo: solicitud creada el viernes a las 12:00 pm — el fin de semana no reduce el tiempo restante.*
+*Ejemplo: solicitud creada el miércoles → vence el lunes de la semana siguiente (5 días después).*
+
+> Al usuario/cliente se le comunica el tiempo límite como **"72 horas"** sin cambio en la comunicación externa.
 
 ---
 
@@ -223,9 +229,8 @@ Gestión de Solicitudes.
 
 ## 10. Notas técnicas
 
-- El campo `SolCred.Hora` (INTEGER, segundos desde medianoche) fue incluido en `AltaSolicitudInicial.p`
-  desde versiones anteriores; este proceso lo aprovecha sin modificar la tabla.
-- La función `WEEKDAY()` en OpenEdge devuelve: `1=Dom · 2=Lun · 3=Mar · 4=Mie · 5=Jue · 6=Vie · 7=Sab`.
+- La regla `(TODAY - SolCred.FecReg) >= 5` usa resta de fechas en OpenEdge que devuelve un INTEGER de días calendario.
+- El campo `SolCred.Hora` (INTEGER) sigue existiendo en la tabla pero ya no se usa para calcular el vencimiento; se guarda en `ttVencidas` para referencia en el correo.
 - El proceso usa `EXCLUSIVE-LOCK NO-WAIT` para no bloquear a otros usuarios; si un registro
   está en uso en el momento de la ejecución, se omite y se cuenta en `oMensaje` como "Omitida".
 - Registro en log: `LOG-MANAGER:WRITE-MESSAGE` con área `"SYSADMIN"`.

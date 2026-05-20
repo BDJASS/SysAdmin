@@ -4,15 +4,13 @@
     File        : VencerSolicitudesCredito.p
     URL         : /Automatizaciones/VencerSolicitudesCredito
     Module      : SysAdmin - Automatizaciones de Credito
-    Purpose     : Vencer automaticamente las solicitudes de credito que
+    Purpose     : Vencer automaticamente las solicitudes de credito que  
                   superaron el tiempo limite sin ser atendidas.
 
     Description :
        - **POST** VencerSolicitudesCredito : Escanea SolCred con IdEstatus=1
-                  y vence (IdEstatus=5) las que superaron 72 horas habiles.
-                  Para registros sin hora registrada (Hora=0) aplica la regla
-                  de 4 dias habiles.
-                  Solo cuenta Lunes a Viernes; los fines de semana no corren.
+                  y vence (IdEstatus=5) las que superaron 5 dias calendario
+                  desde FecReg (incluye fines de semana).
                   Envia correo resumen al equipo de creditos si hay vencimientos.
 
     Notes       :
@@ -20,8 +18,8 @@
        - Correos destino en URL.Parametro = "SOLCRED_VENCER_CORREOS"
          Formato: "correo1@dom;correo2@dom" (sin espacios).
          Si no existe el parametro usa la lista hardcoded de creditos.
-       - Horas habiles: Lun-Vie, 72h para registros con Hora > 0.
-       - Dias habiles: Lun-Vie, >= 4 dias para registros con Hora = 0.
+       - Regla: (TODAY - SolCred.FecReg) >= 5 dias calendario.
+         Al usuario se le comunica como "72 horas" sin cambio.
     --------------------------------------------------------------------------
     Historial de cambios:
     --------------------------------------------------------------------------
@@ -32,6 +30,12 @@
                                  (Lun-Vie) sin gestion. Incluye regla de 4 dias
                                  habiles para registros historicos sin hora, y
                                  correo resumen al equipo de Creditos.
+    2026-05-19  SIS10   #2133    Ajuste por solicitud del equipo de Creditos:
+                                 regla cambiada a 5 dias calendario (incluye
+                                 fines de semana) en lugar de 72 horas habiles.
+                                 Se unifico el criterio para todos los registros
+                                 (con y sin hora). Al usuario se le sigue
+                                 comunicando "72 horas" como tiempo limite.
   ----------------------------------------------------------------------*/
 
 BLOCK-LEVEL ON ERROR UNDO, THROW.
@@ -44,66 +48,8 @@ DEFINE TEMP-TABLE ttVencidas NO-UNDO
     FIELD RFCFiscal    AS CHARACTER
     FIELD FecReg       AS DATE
     FIELD Hora         AS INTEGER
-    FIELD HorasHabiles AS DECIMAL
-    FIELD Motivo       AS CHARACTER. /* "72h habiles" o "4 dias habiles" */
-
-/* **********************  Internal Functions  *********************** */
-
-FUNCTION CalcHorasHabiles RETURNS DECIMAL
-    (INPUT dFecIni  AS DATE,
-     INPUT iHoraIni AS INTEGER,
-     INPUT dFecFin  AS DATE,
-     INPUT iHoraFin AS INTEGER):
-    /*  Calcula horas habiles (Lun-Vie) entre dos momentos.
-        WEEKDAY: 1=Dom 2=Lun 3=Mar 4=Mie 5=Jue 6=Vie 7=Sab */
-    DEFINE VARIABLE dCurrent AS DATE    NO-UNDO.
-    DEFINE VARIABLE iDow     AS INTEGER NO-UNDO.
-    DEFINE VARIABLE dTotal   AS DECIMAL NO-UNDO INITIAL 0.
-
-    dCurrent = dFecIni.
-
-    DO WHILE dCurrent <= dFecFin:
-        iDow = WEEKDAY(dCurrent).
-
-        IF iDow >= 2 AND iDow <= 6 THEN DO:
-            IF dCurrent = dFecIni AND dCurrent = dFecFin THEN
-                dTotal = dTotal + MAXIMUM((iHoraFin - iHoraIni), 0) / 3600.
-            ELSE IF dCurrent = dFecIni THEN
-                dTotal = dTotal + (86400 - iHoraIni) / 3600.
-            ELSE IF dCurrent = dFecFin THEN
-                dTotal = dTotal + iHoraFin / 3600.
-            ELSE
-                dTotal = dTotal + 24.
-        END.
-
-        dCurrent = dCurrent + 1.
-    END.
-
-    RETURN dTotal.
-END FUNCTION.
-
-
-FUNCTION CalcDiasHabiles RETURNS INTEGER
-    (INPUT dFecIni AS DATE,
-     INPUT dFecFin AS DATE):
-    /*  Cuenta dias habiles (Lun-Vie) entre dFecIni y dFecFin
-        sin incluir dFecIni (el dia de alta no cuenta). */
-    DEFINE VARIABLE dCurrent AS DATE    NO-UNDO.
-    DEFINE VARIABLE iDow     AS INTEGER NO-UNDO.
-    DEFINE VARIABLE iTotal   AS INTEGER NO-UNDO INITIAL 0.
-
-    dCurrent = dFecIni + 1.
-
-    DO WHILE dCurrent <= dFecFin:
-        iDow = WEEKDAY(dCurrent).
-        IF iDow >= 2 AND iDow <= 6 THEN
-            iTotal = iTotal + 1.
-        dCurrent = dCurrent + 1.
-    END.
-
-    RETURN iTotal.
-END FUNCTION.
-
+    FIELD DiasTranscurridos AS INTEGER
+    FIELD Motivo            AS CHARACTER.
 
 /* **********************  Internal Procedures  *********************** */
 
@@ -171,20 +117,19 @@ PROCEDURE VencerSolicitudesCredito:
     /*------------------------------------------------------------------------------
      Purpose: Vencer solicitudes de credito que superaron el tiempo limite.
      Notes:   POST sin parametros de entrada. Ejecutar mediante scheduler o manualmente.
-              Regla: 72 horas habiles (Lun-Vie) desde FecReg+Hora.
-                     4 dias habiles si Hora = 0 (registros sin hora).
+              Regla: (TODAY - SolCred.FecReg) >= 5 dias calendario (incluye fines de semana).
+              Al usuario se le comunica como "72 horas" sin cambio.
     ------------------------------------------------------------------------------*/
     DEFINE OUTPUT PARAMETER oTotal   AS INTEGER   NO-UNDO.
     DEFINE OUTPUT PARAMETER oMensaje AS CHARACTER NO-UNDO.
 
-    DEFINE VARIABLE cHabilitado   AS CHARACTER NO-UNDO INITIAL "0".
-    DEFINE VARIABLE cCorreos      AS CHARACTER NO-UNDO.
-    DEFINE VARIABLE dHorasHab     AS DECIMAL   NO-UNDO INITIAL 0.
-    DEFINE VARIABLE iDiasHab      AS INTEGER   NO-UNDO INITIAL 0.
-    DEFINE VARIABLE lOk           AS LOGICAL   NO-UNDO.
-    DEFINE VARIABLE cMsg          AS CHARACTER NO-UNDO.
-    DEFINE VARIABLE iVencidas     AS INTEGER   NO-UNDO INITIAL 0.
-    DEFINE VARIABLE iOmitidas     AS INTEGER   NO-UNDO INITIAL 0.
+    DEFINE VARIABLE cHabilitado       AS CHARACTER NO-UNDO INITIAL "0".
+    DEFINE VARIABLE cCorreos          AS CHARACTER NO-UNDO.
+    DEFINE VARIABLE iDiasTranscurridos AS INTEGER  NO-UNDO INITIAL 0.
+    DEFINE VARIABLE lOk               AS LOGICAL   NO-UNDO.
+    DEFINE VARIABLE cMsg              AS CHARACTER NO-UNDO.
+    DEFINE VARIABLE iVencidas         AS INTEGER   NO-UNDO INITIAL 0.
+    DEFINE VARIABLE iOmitidas         AS INTEGER   NO-UNDO INITIAL 0.
 
     LOG-MANAGER:WRITE-MESSAGE(
         SUBSTITUTE(">>> VencerSolicitudesCredito inicio &1", STRING(NOW))
@@ -219,76 +164,38 @@ PROCEDURE VencerSolicitudesCredito:
     /* ===== Escanear solicitudes pendientes ===== */
     FOR EACH SolCred
         WHERE SolCred.IdEstatus = 1
+          AND (TODAY - SolCred.FecReg) >= 5
         NO-LOCK:
-   
-        ASSIGN  
-            dHorasHab = 0   
-            iDiasHab  = 0
-            lOk       = FALSE   
-            cMsg      = "".
 
-        IF SolCred.Hora > 0 THEN DO:
-            /* Registro con hora: regla de 72 horas habiles */
-            dHorasHab = CalcHorasHabiles(SolCred.FecReg, SolCred.Hora, TODAY, TIME).
+        ASSIGN
+            iDiasTranscurridos = TODAY - SolCred.FecReg
+            lOk                = FALSE
+            cMsg               = "".
 
-            IF dHorasHab >= 72 THEN DO:
-                RUN VencerRegistro(
-                    INPUT  SolCred.IdSolicitud,
-                    OUTPUT lOk,
-                    OUTPUT cMsg).
+        RUN VencerRegistro(
+            INPUT  SolCred.IdSolicitud,
+            OUTPUT lOk,
+            OUTPUT cMsg).
 
-                IF lOk THEN DO:
-                    iVencidas = iVencidas + 1.
-                    CREATE ttVencidas.
-                    ASSIGN
-                        ttVencidas.IdSolicitud  = SolCred.IdSolicitud
-                        ttVencidas.RazonSocial  = SolCred.RazonSocial
-                        ttVencidas.RFCFiscal    = SolCred.RFCFiscal
-                        ttVencidas.FecReg       = SolCred.FecReg
-                        ttVencidas.Hora         = SolCred.Hora
-                        ttVencidas.HorasHabiles = dHorasHab
-                        ttVencidas.Motivo       = STRING(TRUNCATE(dHorasHab, 1)) + " horas habiles sin respuesta".
-                END.
-                ELSE
-                    iOmitidas = iOmitidas + 1.
-
-                LOG-MANAGER:WRITE-MESSAGE(
-                    SUBSTITUTE("  IdSolicitud=&1 | HorasHab=&2 | &3: &4",
-                    STRING(SolCred.IdSolicitud), STRING(TRUNCATE(dHorasHab, 1)),
-                    (IF lOk THEN "VENCIDA" ELSE "OMITIDA"), cMsg)).
-            END.
+        IF lOk THEN DO:
+            iVencidas = iVencidas + 1.
+            CREATE ttVencidas.
+            ASSIGN
+                ttVencidas.IdSolicitud       = SolCred.IdSolicitud
+                ttVencidas.RazonSocial       = SolCred.RazonSocial
+                ttVencidas.RFCFiscal         = SolCred.RFCFiscal
+                ttVencidas.FecReg            = SolCred.FecReg
+                ttVencidas.Hora              = SolCred.Hora
+                ttVencidas.DiasTranscurridos = iDiasTranscurridos
+                ttVencidas.Motivo            = STRING(iDiasTranscurridos) + " dias sin respuesta".
         END.
-        ELSE DO:
-            /* Registro sin hora: regla de 4 dias habiles */
-            iDiasHab = CalcDiasHabiles(SolCred.FecReg, TODAY).
+        ELSE
+            iOmitidas = iOmitidas + 1.
 
-            IF iDiasHab >= 4 THEN DO:
-                RUN VencerRegistro(
-                    INPUT  SolCred.IdSolicitud,
-                    OUTPUT lOk,
-                    OUTPUT cMsg).
-
-                IF lOk THEN DO:
-                    iVencidas = iVencidas + 1.
-                    CREATE ttVencidas.
-                    ASSIGN
-                        ttVencidas.IdSolicitud  = SolCred.IdSolicitud
-                        ttVencidas.RazonSocial  = SolCred.RazonSocial
-                        ttVencidas.RFCFiscal    = SolCred.RFCFiscal
-                        ttVencidas.FecReg       = SolCred.FecReg
-                        ttVencidas.Hora         = 0
-                        ttVencidas.HorasHabiles = iDiasHab * 24
-                        ttVencidas.Motivo       = STRING(iDiasHab) + " dias habiles sin respuesta".
-                END.
-                ELSE
-                    iOmitidas = iOmitidas + 1.
-
-                LOG-MANAGER:WRITE-MESSAGE(
-                    SUBSTITUTE("  IdSolicitud=&1 | DiasHab=&2 | &3: &4",
-                    STRING(SolCred.IdSolicitud), STRING(iDiasHab),
-                    (IF lOk THEN "VENCIDA" ELSE "OMITIDA"), cMsg)).
-            END.
-        END.
+        LOG-MANAGER:WRITE-MESSAGE(
+            SUBSTITUTE("  IdSolicitud=&1 | Dias=&2 | &3: &4",
+            STRING(SolCred.IdSolicitud), STRING(iDiasTranscurridos),
+            (IF lOk THEN "VENCIDA" ELSE "OMITIDA"), cMsg)).
 
     END. /* FOR EACH SolCred */
 
@@ -371,9 +278,9 @@ PROCEDURE EnviarCorreoVencimiento:
 '<tr><td>' +
 '<h3 style="margin:0 0 8px 0;font-family:Arial,sans-serif;font-size:13px;color:#a04000;">CRITERIOS APLICADOS</h3>' +
 '<p style="margin:0;font-family:Arial,sans-serif;font-size:12px;color:#666666;line-height:1.8;">' +
-'&#10003; Aplica unicamente a solicitudes <strong>nuevas</strong>.<br>' +
-'&#10003; <strong>72 horas habiles</strong> sin respuesta desde el registro (Lunes a Viernes).<br>' +
-'&#10003; Fines de semana <strong>no</strong> se contabilizan.' +
+'&#10003; Aplica unicamente a solicitudes <strong>nuevas</strong> (sin iniciar validacion).<br>' +
+'&#10003; <strong>5 dias calendario</strong> sin respuesta desde el registro (incluye fines de semana).<br>' +
+'&#10003; Al cliente se le comunica como &quot;72 horas&quot; sin cambio en la comunicacion externa.' +
 '</p>' +
 '</td></tr></table>' +
 '<h2 style="margin:0 0 15px 0;font-family:Arial,sans-serif;font-size:16px;color:#333333;font-weight:bold;">DETALLE DE SOLICITUDES VENCIDAS</h2>' +
