@@ -244,4 +244,12 @@
   <prgs:resource consumes="application/json" name="_Automatizaciones_PasswordDefaultProveedores" path="/Automatizaciones/PasswordDefaultProveedores" produces="application/json">
     <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/PasswordDefaultProveedores.pidl::com.progress.openedge.pdt.bpmbindings" name="PasswordDefaultProveedores..PasswordDefaultProveedores" produces="application/json" verb="POST"/>
   </prgs:resource>
+  <prgs:resource consumes="application/json" name="_Automatizaciones_CorregirClaseCliente" path="/Automatizaciones/CorregirClaseCliente" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/CorregirClaseCliente.pidl::com.progress.openedge.pdt.bpmbindings" name="CorregirClaseCliente..GetCorregirClase" produces="application/json" verb="GET">
+      <prgs:param name="SoloSinResp" type="QUERY"/>
+    </prgs:operation>
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/CorregirClaseCliente.pidl::com.progress.openedge.pdt.bpmbindings" name="CorregirClaseCliente..PostCorregirClase" produces="application/json" verb="POST">
+      <prgs:param name="SoloSinResp" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
 </prgs:model>
