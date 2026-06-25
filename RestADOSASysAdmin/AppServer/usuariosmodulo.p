@@ -9,10 +9,13 @@
        - GET: Retorna usuarios con Id-Modulo entre 1 y 9.
               Muestra nombre de modulo, usuario, nivel y password.
               Parametro opcional IdModulo: 0 o ? = todos los modulos.
+              Ademas incluye a los Directores (Id-Rol = 2) que no tienen
+              modulo asignado; estos se muestran siempre (Modulo = "Director").
 
     Notes       :
        - Los usuarios con Id-Modulo = 0 son usuarios base sin modulo asignado.
-       - Solo se retornan usuarios con Id-Modulo 1-9 (usuarios del sistema).
+       - Se retornan usuarios con Id-Modulo 1-9 (usuarios del sistema) y los
+         Directores (Id-Rol = 2) sin modulo, sin importar el IdModulo solicitado.
        - Mapa de modulos: 1=Sistemas 2=CYC 3=Tesoreria 4=Sucursales
                           5=Ventas 6=CXP 7=Articulos 8=Mercadotecnia 9=Contabilidad
 
@@ -31,6 +34,7 @@ DEFINE TEMP-TABLE ttUsuarioModulo NO-UNDO
     FIELD NomUsuario AS CHARACTER
     FIELD Nivel      AS INTEGER
     FIELD Password   AS CHARACTER
+    FIELD IdRol      AS INTEGER
     INDEX idxModNivel IS PRIMARY IdModulo ASCENDING Nivel ASCENDING.
 
 /* ***************************  Main Block  *************************** */
@@ -64,10 +68,16 @@ PROCEDURE GetUsuariosModulo:
         RETURN.
     END.
 
+    /* Incluye:
+       - Usuarios del sistema con Id-Modulo 1-9 (filtrados por ipIdModulo).
+       - Directores (Id-Rol = 2) sin modulo asignado (Id-Modulo fuera de 1-9);
+         se muestran siempre, sin importar el modulo solicitado. */
     FOR EACH Usuario NO-LOCK
-        WHERE Usuario.Id-Modulo >= 1
-          AND Usuario.Id-Modulo <= 9
-          AND (ipIdModulo = 0 OR Usuario.Id-Modulo = ipIdModulo)
+        WHERE ( Usuario.Id-Modulo >= 1
+                AND Usuario.Id-Modulo <= 9
+                AND (ipIdModulo = 0 OR Usuario.Id-Modulo = ipIdModulo) )
+           OR ( Usuario.Id-Rol = 2
+                AND NOT (Usuario.Id-Modulo >= 1 AND Usuario.Id-Modulo <= 9) )
         BY Usuario.Id-Modulo
         BY Usuario.Nivel DESCENDING:
 
@@ -81,7 +91,7 @@ PROCEDURE GetUsuariosModulo:
             WHEN 7 THEN vModulo = "Articulos".
             WHEN 8 THEN vModulo = "Mercadotecnia".
             WHEN 9 THEN vModulo = "Contabilidad".
-            OTHERWISE  vModulo = "Otro".
+            OTHERWISE  vModulo = (IF Usuario.Id-Rol = 2 THEN "Director" ELSE "Otro").
         END CASE.
 
         CREATE ttUsuarioModulo.
@@ -91,7 +101,8 @@ PROCEDURE GetUsuariosModulo:
             ttUsuarioModulo.IdUser     = Usuario.Id-User
             ttUsuarioModulo.NomUsuario = Usuario.Nom-Usuario
             ttUsuarioModulo.Nivel      = Usuario.Nivel
-            ttUsuarioModulo.Password   = Usuario.His-Password.
+            ttUsuarioModulo.Password   = Usuario.His-Password
+            ttUsuarioModulo.IdRol      = Usuario.Id-Rol.
 
     END.
 

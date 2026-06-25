@@ -252,4 +252,15 @@
       <prgs:param name="SoloSinResp" type="QUERY"/>
     </prgs:operation>
   </prgs:resource>
+  <prgs:resource consumes="application/json" name="_CanalVenta" path="/CanalVenta" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/canalventa.pidl::com.progress.openedge.pdt.bpmbindings" name="canalventa..GetCanalVenta" produces="application/json" verb="GET">
+      <prgs:param name="Canal" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_CatVendedor" path="/CatVendedor" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/vendedor_p.pidl::com.progress.openedge.pdt.bpmbindings" name="vendedor_p..leeVendedor" produces="application/json" verb="GET">
+      <prgs:param name="IdVendedor" type="QUERY"/>
+      <prgs:param name="NomVendedor" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
 </prgs:model>

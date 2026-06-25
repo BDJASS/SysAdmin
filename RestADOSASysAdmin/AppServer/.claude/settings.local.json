@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git pull *)",
+      "Bash(cd \"C:\\\\Users\\\\sis10\\\\GIT\\\\SysAdmin\\\\RestADOSASysAdmin\" && echo \"=== Service1 line count ===\" && wc -l .services/Expose/rest/RestADOSASysAdminService1/resourceModel.xml && echo \"=== Service1 resources ===\" && grep -oE 'name=\"_[^\"]+\"' .services/Expose/rest/RestADOSASysAdminService1/resourceModel.xml | head && echo \"=== properties references ===\" && grep -iE \"ResourceModel|Service1|RestADOSASysAdminService\" .services/RestADOSASysAdmin.properties | head)",
+      "Bash(cd \"C:\\\\Users\\\\sis10\\\\GIT\\\\Ventas\\\\RestADOSAVentas\" *)",
+      "Read(//c/Users/sis10/Documents/Proyecto Adosa 2024/ADOSA/tablas/**)",
+      "Bash(sed -n '/INDEX SUMMARY/,/FIELD DETAIL/p' Pedido.txt)",
+      "Bash(grep -lE \"FechaInicial|FechaFinal\" vtac13*.md)",
+      "Bash(cp vtac1370-PedidosExpo.md vtac1370-ExpoPedidos.md)",
+      "Bash(rm vtac1370-PedidosExpo.md)"
+    ]
+  }
+}
