@@ -510,11 +510,11 @@ PROCEDURE EnviarCorreoClienteVencido:
     OS-COMMAND SILENT VALUE("chmod 777 " + cRutaHTML).
 
     LOG-MANAGER:WRITE-MESSAGE("  HTML guardado: " + cRutaHTML).
-
+    /*
     ASSIGN
-          cMailCC = "desarrollo10@adosa.com.mx;desarrollo8@adosa.com.mx"
-          pcCorreoCliente = "desarrollo10@adosa.com.mx;desarrollo8@adosa.com.mx"
-          .
+        //  cMailCC = "desarrollo10@adosa.com.mx;desarrollo8@adosa.com.mx"
+        //  pcCorreoCliente = "desarrollo10@adosa.com.mx;desarrollo8@adosa.com.mx"
+          */ 
     RUN programas/correo01_rest.p(
         INPUT  pcCorreoCliente,
         INPUT  "",
