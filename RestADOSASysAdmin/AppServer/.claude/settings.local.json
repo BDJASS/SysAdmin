@@ -8,7 +8,9 @@
       "Bash(sed -n '/INDEX SUMMARY/,/FIELD DETAIL/p' Pedido.txt)",
       "Bash(grep -lE \"FechaInicial|FechaFinal\" vtac13*.md)",
       "Bash(cp vtac1370-PedidosExpo.md vtac1370-ExpoPedidos.md)",
-      "Bash(rm vtac1370-PedidosExpo.md)"
+      "Bash(rm vtac1370-PedidosExpo.md)",
+      "Bash(wc -l \"C:/Users/sis10/GIT/Ventas/RestADOSAVentas/AppServer/cotaltacot.p\" \"C:/Users/sis10/GIT/Ventas/RestADOSAVentas/AppServer/cotdetalle.p\" \"C:/Users/sis10/GIT/Ventas/RestADOSAVentas/AppServer/cotmargen.p\")",
+      "Bash(ls -la \"C:\\\\Users\\\\sis10\\\\Documents\\\\Proyecto Adosa 2024\\\\ADOSA\\\\tablas\\\\\" | head -20)"
     ]
   }
 }

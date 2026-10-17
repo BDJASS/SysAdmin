@@ -1,0 +1,10 @@
+{
+  "version": "2.0",
+  "serviceName": "LoginSvc",
+  "handlers": [
+    {
+      "uri": "/Usuarios",
+      "class": "LoginUsuarioHandler"
+    }
+  ]
+}

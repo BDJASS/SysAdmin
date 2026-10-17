@@ -21,6 +21,13 @@ BLOCK-LEVEL ON ERROR UNDO, THROW.
 /* ********************  Preprocessor Definitions  ******************** */
 
 {usuario.i}
+{usuariolock.i}
+
+/* FIX Ñ: la BD guarda la Ñ/ñ en CP850 (¥/¤); se normaliza para la salida REST */
+FUNCTION FixEnie RETURNS CHARACTER (INPUT pTxt AS CHARACTER):
+    RETURN REPLACE(REPLACE(pTxt, CHR(165), CHR(209)),   /* ¥ -> Ñ */
+                   CHR(164), CHR(209)).                 /* ¤ -> Ñ */
+END FUNCTION.
 
 /* ***************************  Main Block  *************************** */
 
@@ -36,13 +43,17 @@ PROCEDURE loginUsuario:
 ------------------------------------------------------------------------------*/
     DEFINE INPUT  PARAMETER Id-User      AS CHARACTER NO-UNDO.
     DEFINE INPUT  PARAMETER His-Password AS CHARACTER NO-UNDO.
+    DEFINE INPUT  PARAMETER IpCliente    AS CHARACTER NO-UNDO.
     DEFINE OUTPUT PARAMETER TABLE FOR ttUsuario.
+
   
     IF Id-User = "" OR Id-User = ? THEN UNDO, THROW NEW Progress.Lang.AppError("El ID de usuario no se mando o esta en blanco.").
   
-    IF SETUSERID(Id-User,"sistema","DICTDB") <> TRUE THEN DO:
+  /*  IF SETUSERID(Id-User,"sistema","DICTDB") <> TRUE THEN DO:
         UNDO, THROW NEW Progress.Lang.AppError("El Userid no esta registrado en el sistema.").
     END.
+    
+    */ 
     ASSIGN His-Password = REPLACE(His-Password,"ñ","�")
            His-Password = REPLACE(His-Password,"�","�")
            His-Password = REPLACE(His-Password,CHR(145),"").
@@ -55,7 +66,7 @@ PROCEDURE loginUsuario:
          
         BUFFER-COPY Usuario TO ttUsuario.    
         ASSIGN ttUsuario.IdUser      = Usuario.Id-User
-               ttUsuario.NomUsuario  = Usuario.Nom-Usuario
+               ttUsuario.NomUsuario  = FixEnie(Usuario.Nom-Usuario)
                ttUsuario.IdCaja      = Usuario.Id-Caja
                ttUsuario.IdUbicacion = Usuario.Id-Ubicacion
                ttUsuario.TipoUsuario = Usuario.Tipo-Usuario
@@ -101,13 +112,16 @@ PROCEDURE loginUsuario:
         
         //ASSIGN ttUsuario.hisPassword = "".
     
+        /* IP del cliente (la manda el handler o el front). Respuesta de auditoria = x(30) */
+        IF IpCliente = ? THEN IpCliente = "".
+
         RUN programas/auditoria.p (
             INPUT Id-User,
             INPUT "oeSysAdmin",
             INPUT "Acceso al sistema",
             INPUT "usuario.p",
             INPUT "GET",
-            INPUT "Login exitoso",
+            INPUT SUBSTRING("Login exitoso" + (IF IpCliente <> "" THEN " [" + TRIM(IpCliente) + "]" ELSE ""), 1, 30),
             INPUT "/Usuarios",
             INPUT NO   
         ).

@@ -4,6 +4,7 @@
     <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/usuario.pidl::com.progress.openedge.pdt.bpmbindings" name="usuario..loginUsuario" produces="application/json" verb="GET">
       <prgs:param name="IdUser" type="QUERY"/>
       <prgs:param name="HisPassword" type="QUERY"/>
+      <prgs:param name="IpCliente" type="QUERY"/>
     </prgs:operation>
   </prgs:resource>
   <prgs:resource consumes="application/json" name="_Password" path="/Password" produces="application/json">
@@ -262,5 +263,29 @@
       <prgs:param name="IdVendedor" type="QUERY"/>
       <prgs:param name="NomVendedor" type="QUERY"/>
     </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_Cliente" path="/Cliente" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/catcliente.pidl::com.progress.openedge.pdt.bpmbindings" name="catcliente..GetCliente" produces="application/json" verb="GET">
+      <prgs:param name="IdCliente" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_Aut_Ventas_MetaGrupo_Consulta" path="/Aut/Ventas/MetaGrupo/Consulta" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/metagrupo-real.pidl::com.progress.openedge.pdt.bpmbindings" name="metagrupo-real..EjecucionProcedure" produces="application/json" verb="GET"/>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_RutaCob" path="/RutaCob" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/cxcf0050.pidl::com.progress.openedge.pdt.bpmbindings" name="cxcf0050..GetRuta" produces="application/json" verb="GET">
+      <prgs:param name="IdRuta" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_UsuariosAdm_Parametros" path="/UsuariosAdm/Parametros" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/admusuarios.pidl::com.progress.openedge.pdt.bpmbindings" name="admusuarios..LlenaParametrosUsuario" produces="application/json" verb="GET">
+      <prgs:param name="IdUser" type="QUERY"/>
+    </prgs:operation>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_SupervisorAdm" path="/SupervisorAdm" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/catsupervisorempleado.pidl::com.progress.openedge.pdt.bpmbindings" name="catsupervisorempleado..GetSupervisor" produces="application/json" verb="GET"/>
+  </prgs:resource>
+  <prgs:resource consumes="application/json" name="_EmpleadoAdm" path="/EmpleadoAdm" produces="application/json">
+    <prgs:operation consumes="application/json" idls="RestADOSASysAdmin/.services/AppServer/catsupervisorempleado.pidl::com.progress.openedge.pdt.bpmbindings" name="catsupervisorempleado..GetEmpleado" produces="application/json" verb="GET"/>
   </prgs:resource>
 </prgs:model>
